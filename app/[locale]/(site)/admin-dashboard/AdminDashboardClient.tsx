@@ -8,6 +8,7 @@ import { FiActivity, FiArrowUpRight, FiBriefcase, FiCalendar, FiChevronRight, Fi
 import { useCurrentLocale, useScopedI18n } from "@/locales/client"
 import { localizePath } from "@/locales/helpers"
 import type { SMMATotalCalls } from "@/libs/smmaGoogleDrive"
+import type { OutreachToolSentEmails } from "@/libs/outreachToolSentEmails"
 import { LanguageDropdown } from "@/components/Navbar/LanguageDropdown"
 import { toggleIsGMAction } from "../actions/toggleIsGMAction"
 import type { TBookingRow } from "./types/TBookingRow"
@@ -32,6 +33,7 @@ interface AdminDashboardClientProps {
   cronSchedulesLoadError?: boolean
   isGMLive?: boolean
   totalDials: SMMATotalCalls
+  sentEmails: OutreachToolSentEmails
 }
 
 const sections = [
@@ -147,7 +149,7 @@ const DashboardSectionTab = memo(function DashboardSectionTab({
   </button>
 })
 
-export function AdminDashboardClient({ bookings, cronSchedules, userId, bookingsLoadError = false, cronSchedulesLoadError = false, isGMLive = false, totalDials }: AdminDashboardClientProps) {
+export function AdminDashboardClient({ bookings, cronSchedules, userId, bookingsLoadError = false, cronSchedulesLoadError = false, isGMLive = false, totalDials, sentEmails }: AdminDashboardClientProps) {
   const t = useScopedI18n("adminConsole")
   const locale = useCurrentLocale()
   const [activeSection, setActiveSection] = useState<Section>("traffic")
@@ -247,7 +249,7 @@ export function AdminDashboardClient({ bookings, cronSchedules, userId, bookings
             {activeSection === "traffic" && <UTMStatsDashboardSection />}
             {activeSection === "project-links" && <ProjectClicksDashboardSection />}
             {activeSection === "job-search" && <JobSearchDashboardSection />}
-            {activeSection === "smma" && <SMMADashboardSection totalDials={totalDials} />}
+            {activeSection === "smma" && <SMMADashboardSection totalDials={totalDials} sentEmails={sentEmails} />}
             {activeSection === "bookings" && <BookedAppointmentsSection bookings={bookings} loadError={bookingsLoadError} />}
             {activeSection === "availability" && <AppointmentAvailabilitySection />}
             {activeSection === "schedules" && <CronSchedulesSection cronSchedules={cronSchedules} loadError={cronSchedulesLoadError} />}

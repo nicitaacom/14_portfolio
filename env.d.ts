@@ -22,6 +22,9 @@ declare global {
 
       GOOGLE_DIALS_CLIENT_ID: string
       GOOGLE_DIALS_CLIENT_SECRET: string
+
+      // SMMA tab sent emails - outreach-tool's own URL, e.g. https://www.outreach-tool.com
+      OUTREACH_TOOL_URL: string
     }
   }
 }

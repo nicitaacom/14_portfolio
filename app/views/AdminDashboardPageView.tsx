@@ -9,6 +9,7 @@ import { TLocale } from "@/locales/config"
 import { localizePath } from "@/locales/helpers"
 import { getIsGMLive } from "@/libs/getIsGMLive"
 import { getSMMATotalCalls } from "@/libs/smmaGoogleDrive"
+import { getOutreachToolSentEmails } from "@/libs/outreachToolSentEmails"
 
 export const dynamic = "force-dynamic"
 
@@ -24,7 +25,13 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
 
   if (authError || !user?.id || !adminUserIds.includes(user.id)) redirect(localizePath("/", locale))
 
-  const [{ data: cronSchedules, error: cronError }, { data: bookings, error: bookingsError }, isGMLive, totalDials] = await Promise.all([
+  const [
+    { data: cronSchedules, error: cronError },
+    { data: bookings, error: bookingsError },
+    isGMLive,
+    totalDials,
+    sentEmails,
+  ] = await Promise.all([
     supabaseAdmin.rpc("get_cron_schedules"),
     supabaseAdmin
       .from("bookings")
@@ -33,6 +40,7 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
       .order("booking_time_MSK", { ascending: true }),
     getIsGMLive(),
     getSMMATotalCalls(user),
+    getOutreachToolSentEmails(user.id),
   ])
 
   if (cronError) {
@@ -52,6 +60,7 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
       cronSchedulesLoadError={Boolean(cronError)}
       isGMLive={isGMLive}
       totalDials={totalDials}
+      sentEmails={sentEmails}
     />
   )
 }
