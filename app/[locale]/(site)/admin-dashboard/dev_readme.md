@@ -19,6 +19,25 @@ SMMA uses the saved Google refresh token and OAuth client credentials to get a G
 
 With Google OAuth in **Testing**, reconnect through SMMA when the Drive grant expires after seven days. The account stays on the test-user list until it is removed. [Google refresh-token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
+## Sent emails from outreach-tool
+
+The **SMMA** tab shows "Sent this month" (`month_sent`) and "Sent in total" (`sent`) from outreach-tool's `statsJSON` (user redis) above the calls report.
+
+```
+Connect outreach-tool (SentEmailsSection) -> POST /api/admin/smma/outreach-tool -> the tab jumps to
+  <OUTREACH_TOOL_URL>/api/accounts/stats/connect?redirect_uri=<this site>/api/admin/smma/outreach-tool&state=...
+  (top-level, so outreach-tool gets its eprt cookie)
+    no eprt / not logged in -> back with ?error=login -> "Please login to outreach-tool"
+    eprt found              -> back with ?token=<userId>.<HMAC> -> redis.set("smma:outreach-tool:<adminId>", token)
+
+each /admin-dashboard open -> getOutreachToolSentEmails(adminId) -> POST <OUTREACH_TOOL_URL>/api/accounts/stats/get-sent { token }
+  outreach-tool: token matches -> the eprt in user redis still refreshes with Google -> { sentStats: { sent, month_sent } }
+  401 -> "Please login to outreach-tool" + Connect button
+```
+
+- The token opens the sent counts only. The eprt never leaves outreach-tool: auth-outreach-tool `/api/sendGmail` sends Gmail for whoever holds an eprt + ept.
+- Env: `OUTREACH_TOOL_URL` here only - outreach-tool holds no portfolio name, it sends the tab back to `redirect_uri`.
+
 ## How it works
 
 `user clicks project link -> TrackedProjectLink sends analytics request -> API inserts one SQL row per click -> /admin-dashboard reads SQL data -> charts show clicks`
