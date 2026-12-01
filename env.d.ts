@@ -19,6 +19,9 @@ declare global {
 
       ADMIN_USER_ID_ARR: string
       ADMIN_PASSWORD: string
+
+      GOOGLE_DIALS_CLIENT_ID: string
+      GOOGLE_DIALS_CLIENT_SECRET: string
     }
   }
 }

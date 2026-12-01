@@ -9,7 +9,7 @@ function getFirstHeaderValue(headerValue: string | null) {
   return headerValue?.split(",")[0]?.trim()
 }
 
-function getPublicOrigin(request: Request) {
+export function getPublicOrigin(request: Request) {
   const requestUrl = new URL(request.url)
   const forwardedHost = getFirstHeaderValue(request.headers.get("x-forwarded-host"))
   const forwardedProto = getFirstHeaderValue(request.headers.get("x-forwarded-proto"))

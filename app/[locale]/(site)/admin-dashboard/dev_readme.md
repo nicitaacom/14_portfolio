@@ -1,5 +1,24 @@
 # Admin Dashboard Click Tracking
 
+## Total dials from Google Drive
+
+The **SMMA** tab displays total calls from cell `B381` of the restricted `accountability 2026.xlsx` workbook. Only the allowlisted admin signed in with the workbook owner's Google account can connect Drive or see the total.
+
+1. Enable the Google Drive API on the Google Cloud project used by the Supabase Google provider. Keep the workbook's general access set to **Restricted**. [Google Drive API setup](https://developers.google.com/workspace/drive/api/quickstart/nodejs)
+2. In **Supabase → Authentication → URL Configuration**, add `http://localhost:3014/api/admin/smma/google` for local development and the exact callback URL on the deployed portfolio's origin when deploying. The Google OAuth client continues to use the existing Supabase OAuth callback. [Supabase redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls)
+3. Use the same OAuth client ID and secret as the Supabase Google provider in the server configuration.
+
+```dotenv
+GOOGLE_DIALS_CLIENT_ID=<Supabase Google provider client ID>
+GOOGLE_DIALS_CLIENT_SECRET=<Supabase Google provider client secret>
+```
+
+4. Sign in through **/auth**, open **SMMA**, and choose **Connect Google Drive**. Grant read-only access from the workbook owner's account. The callback encrypts the provider refresh token using the existing server encryption key and saves it in Redis under the verified admin's ID.
+
+SMMA uses the saved Google refresh token and OAuth client credentials to get a Google access token for the Drive request. It reads the saved values from the workbook's `CC` tab, with the linked tab ID and a unique matching worksheet as fallbacks. The report includes the yearly and overall totals, the rates in `B386:B389`, and the monthly tables in `O372:U385` and `O391:U405`. [Google token refresh](https://developers.google.com/identity/protocols/oauth2/web-server#offline)
+
+With Google OAuth in **Testing**, reconnect through SMMA when the Drive grant expires after seven days. The account stays on the test-user list until it is removed. [Google refresh-token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
+
 ## How it works
 
 `user clicks project link -> TrackedProjectLink sends analytics request -> API inserts one SQL row per click -> /admin-dashboard reads SQL data -> charts show clicks`

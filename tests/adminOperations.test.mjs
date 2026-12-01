@@ -1,10 +1,135 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import ExcelJS from "exceljs"
 
 import { buildJobSearchStats, jobSearchStats, jobSearchStatsError } from "../app/[locale]/(site)/admin-dashboard/data/jobSearchStats.ts"
 import { getBookingTimestamp, splitBookingsByTime } from "../app/[locale]/(site)/admin-dashboard/utils/bookingTime.ts"
 import { formatDate, formatDateTime } from "../app/[locale]/(site)/admin-dashboard/utils/adminFormatters.ts"
 import { applications } from "../app/data/hours-and-applications.ts"
+import { getGoogleTotalDials } from "../app/libs/googleTotalDials.ts"
+import { getSMMATotalCalls, isSMMAWorkbookOwner, SMMA_WORKBOOK_OWNER } from "../app/libs/smmaGoogleDrive.ts"
+
+const dialsCredentials = { clientId: "test-client", clientSecret: "test-secret", refreshToken: "test-refresh" }
+
+test("SMMA requires a confirmed workbook owner with a matching Google identity", async t => {
+  const owner = {
+    id: "owner-id",
+    email: SMMA_WORKBOOK_OWNER,
+    email_confirmed_at: "2026-01-01T00:00:00Z",
+    identities: [{ provider: "google", identity_data: { email: SMMA_WORKBOOK_OWNER, email_verified: true } }],
+  }
+  assert.equal(isSMMAWorkbookOwner(owner), true)
+  assert.equal(isSMMAWorkbookOwner({ ...owner, email_confirmed_at: undefined }), false)
+  assert.equal(isSMMAWorkbookOwner({ ...owner, identities: [{ provider: "github", identity_data: { email: SMMA_WORKBOOK_OWNER } }] }), false)
+  const otherAdmin = { ...owner, email: "someone-else@example.test" }
+  const fetchMock = t.mock.method(globalThis, "fetch")
+  assert.deepEqual(await getSMMATotalCalls(otherAdmin), { status: "restricted" })
+  assert.equal(fetchMock.mock.callCount(), 0)
+})
+
+test("expired Google authorization requests a reconnect before downloading the workbook", async t => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ error: "invalid_grant" }, { status: 400 }),
+  )
+
+  assert.deepEqual(await getGoogleTotalDials(dialsCredentials), { status: "reconnect" })
+  assert.equal(fetchMock.mock.callCount(), 1)
+})
+
+function addDialsSheet(workbook, name, value) {
+  const sheet = workbook.addWorksheet(name)
+  sheet.getCell("B1").value = "Cold calls"
+  sheet.getCell("A381").value = "Total"
+  sheet.getCell("B381").value = value
+  return sheet
+}
+
+test("Google Drive uses OAuth to read the CC totals, rates and both monthly summaries", async t => {
+  const workbook = new ExcelJS.Workbook()
+  workbook.addWorksheet("Notes").getCell("B381").value = 999
+  addDialsSheet(workbook, "2025", 999)
+  const sheet = addDialsSheet(workbook, "CC", { formula: "SUM(B372:B380)", result: 14205 })
+  const cells = {
+    A372: 2024, B372: 2592, C372: 985, D372: 877, H372: 20,
+    A373: 2025, B373: 9051, G373: 1835, I373: 73, K373: 1411, M373: 180,
+    A374: 2026, B374: 2562, G374: 0,
+    C381: 5647, D381: 5698, G381: 1835, H381: 81, I381: 73, J381: 234, K381: 1411, L381: 606, M381: 180,
+    B382: 14, B386: 0.4011, B387: "1.42%", B388: 0.1728, B389: 0,
+    O373: "01.2026", P373: "57.23%", Q373: 0, R373: 0, S373: 5, T373: 166, U373: 0,
+    O374: new Date("2026-02-01T00:00:00Z"), T374: 762, U374: 2,
+    O385: "Average", P385: 0.3837, T385: 213.5,
+    T391: "inbox sample", U391: "v32 offer",
+    O402: "10.2025", P402: 0.25, S402: 2, T402: 56, U402: 0,
+    O405: "Average", S405: 1.57, T405: 47.33, U405: 0,
+  }
+  for (const [address, value] of Object.entries(cells)) sheet.getCell(address).value = value
+  const bytes = await workbook.xlsx.writeBuffer()
+  const fetchMock = t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(init.cache, "no-store")
+    if (url === "https://oauth2.googleapis.com/token") {
+      assert.equal(init.method, "POST")
+      assert.equal(init.body.get("grant_type"), "refresh_token")
+      assert.equal(init.body.get("client_id"), "test-client")
+      assert.equal(init.body.get("client_secret"), "test-secret")
+      assert.equal(init.body.get("refresh_token"), "test-refresh")
+      return Response.json({ access_token: "test-bearer" })
+    }
+
+    assert.equal(url, "https://www.googleapis.com/drive/v3/files/1-nD_XyUhW_NBWwY1qHyeC4IGoL5bu2ra?alt=media&supportsAllDrives=true")
+    assert.equal(init.headers.Authorization, "Bearer test-bearer")
+    return new Response(bytes)
+  })
+
+  const result = await getGoogleTotalDials(dialsCredentials)
+  assert.equal(result.status, "ready")
+  const report = result.report
+  assert.equal(report.totals.calls, 14205)
+  assert.equal(report.totals.pickups, 5647)
+  assert.equal(report.totals.doNotCall, null)
+  assert.equal(report.salesCalls, 14)
+  assert.equal(report.closed, null)
+  assert.deepEqual(
+    Object.values(report.rates).map(rate => Math.round(rate * 10000)),
+    [4011, 142, 1728, 0],
+  )
+  assert.deepEqual(report.annual.map(row => [row.year, row.counts.calls, row.counts.noAnswer]), [
+    ["2024", 2592, null], ["2025", 9051, 1835], ["2026", 2562, 0],
+  ])
+  assert.deepEqual(report.monthly[0].rows.map(row => [row.month, row.metrics.calls, row.metrics.appointments]), [
+    ["2026-01", 166, 0], ["2026-02", 762, 2],
+  ])
+  assert.equal(Math.round(report.monthly[0].rows[0].metrics.pickupRate * 10000), 5723)
+  assert.equal(report.monthly[0].average.calls, 213.5)
+  assert.equal(report.monthly[1].filtered, true)
+  assert.equal(report.monthly[1].script, "inbox sample")
+  assert.equal(report.monthly[1].offer, "v32 offer")
+  assert.equal(report.monthly[1].rows[0].month, "2025-10")
+  assert.equal(report.monthly[1].average.callsPerDay, 1.57)
+  assert.equal(fetchMock.mock.callCount(), 2)
+})
+
+test("the dials reader handles missing credentials, denied access, and ambiguous worksheet matches", async t => {
+  const workbook = new ExcelJS.Workbook()
+  addDialsSheet(workbook, "2025", 500)
+  addDialsSheet(workbook, "2026", 0)
+  let bytes = await workbook.xlsx.writeBuffer()
+  let canDownload = false
+  const fetchMock = t.mock.method(globalThis, "fetch", async url => {
+    if (url === "https://oauth2.googleapis.com/token") return Response.json({ access_token: "test-bearer" })
+    return canDownload ? new Response(bytes) : new Response(null, { status: 403 })
+  })
+
+  assert.deepEqual(await getGoogleTotalDials({}), { status: "unconfigured" })
+  assert.equal(fetchMock.mock.callCount(), 0)
+  assert.deepEqual(await getGoogleTotalDials(dialsCredentials), { status: "unavailable" })
+  canDownload = true
+  assert.deepEqual(await getGoogleTotalDials(dialsCredentials), { status: "unavailable" })
+  workbook.getWorksheet("2026").name = "CC"
+  bytes = await workbook.xlsx.writeBuffer()
+  const result = await getGoogleTotalDials(dialsCredentials)
+  assert.equal(result.status, "ready")
+  assert.equal(result.report.totals.calls, 0)
+})
 
 test("job-search source uses interviews and keeps the first cumulative snapshot out of monthly results", () => {
   assert.equal(jobSearchStatsError, null)
@@ -65,6 +190,20 @@ test("offer deltas require offer totals in consecutive months and preserve measu
   assert.equal(error, null)
   assert.deepEqual(data.map(month => month.totalJobOffers), [null, 0, 0, 2, 3])
   assert.deepEqual(data.map(month => month.jobOffersAdded), [null, null, 0, null, 1])
+})
+
+test("the running applications average includes measured zeros and skips gaps", () => {
+  const { data, error } = buildJobSearchStats({
+    "01.2026": { amount_applies: 100, interviews: 1 },
+    "02.2026": { amount_applies: 200, interviews: 1 },
+    "03.2026": { amount_applies: 200, interviews: 1 },
+    "05.2026": { amount_applies: 500, interviews: 2 },
+    "06.2026": { amount_applies: 600, interviews: 2 },
+  })
+
+  assert.equal(error, null)
+  assert.deepEqual(data.map(month => month.averageApplications), [null, 100, 50, 50, 200 / 3])
+  assert.deepEqual(data.map(month => month.averageApplicationsChange), [null, null, -50, null, 200 / 3 - 50])
 })
 
 test("job-search invalid months, missing interviews, nonfinite values, and decreasing totals return an error", () => {

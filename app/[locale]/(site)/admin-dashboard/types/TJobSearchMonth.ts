@@ -8,6 +8,9 @@ export interface TJobSearchMonth {
   applicationsAdded: number | null
   interviewsAdded: number | null
   jobOffersAdded: number | null
+  /** Running mean of measured monthly application additions. */
+  averageApplications: number | null
+  averageApplicationsChange: number | null
   /** Interviews added / applications added × 100. null for baseline or no applications. */
   conversionRate: number | null
 }

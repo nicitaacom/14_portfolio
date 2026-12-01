@@ -21,6 +21,9 @@ export function buildJobSearchStats(
   entries.sort((a, b) => a.month!.localeCompare(b.month!))
   const data: TJobSearchMonth[] = []
   let lastRecordedJobOffers = 0
+  let measuredApplications = 0
+  let measuredApplicationMonths = 0
+  let averageApplications: number | null = null
 
   for (const [index, entry] of entries.entries()) {
     const previous = index > 0 ? entries[index - 1] : null
@@ -41,18 +44,30 @@ export function buildJobSearchStats(
     const [year, month] = entry.month!.split("-").map(Number)
     const [previousYear, previousMonth] = previous?.month?.split("-").map(Number) ?? []
     const hasMonthlyBaseline = Boolean(previous) && year * 12 + month - (previousYear * 12 + previousMonth) === 1
+    const monthlyApplications = hasMonthlyBaseline ? applicationsAdded : null
     const previousJobOffers = previous?.value.job_offers
+    let averageApplicationsChange: number | null = null
+
+    if (monthlyApplications !== null) {
+      measuredApplications += monthlyApplications
+      measuredApplicationMonths += 1
+      const nextAverage = measuredApplications / measuredApplicationMonths
+      averageApplicationsChange = averageApplications === null ? null : nextAverage - averageApplications
+      averageApplications = nextAverage
+    }
 
     data.push({
       month: entry.month!,
       totalApplications: entry.value.amount_applies,
       totalInterviews: entry.value.interviews,
       totalJobOffers,
-      applicationsAdded: hasMonthlyBaseline ? applicationsAdded : null,
+      applicationsAdded: monthlyApplications,
       interviewsAdded: hasMonthlyBaseline ? interviewsAdded : null,
       jobOffersAdded: hasMonthlyBaseline && totalJobOffers !== null && previousJobOffers !== undefined
         ? totalJobOffers - previousJobOffers
         : null,
+      averageApplications,
+      averageApplicationsChange,
       conversionRate: hasMonthlyBaseline && applicationsAdded !== null && applicationsAdded > 0 && interviewsAdded !== null
         ? Math.round(interviewsAdded / applicationsAdded * 10000) / 100
         : null,

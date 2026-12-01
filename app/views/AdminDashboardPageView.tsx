@@ -8,6 +8,7 @@ import { AdminDashboardClient } from "../[locale]/(site)/admin-dashboard/AdminDa
 import { TLocale } from "@/locales/config"
 import { localizePath } from "@/locales/helpers"
 import { getIsGMLive } from "@/libs/getIsGMLive"
+import { getSMMATotalCalls } from "@/libs/smmaGoogleDrive"
 
 export const dynamic = "force-dynamic"
 
@@ -16,13 +17,14 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
 
   const {
     data: { user },
+    error: authError,
   } = await (await supabaseServer()).auth.getUser()
 
   const adminUserIds = parseAdminUserIdArr(process.env.ADMIN_USER_ID_ARR)
 
-  if (!user?.id || !adminUserIds.includes(user.id)) redirect(localizePath("/", locale))
+  if (authError || !user?.id || !adminUserIds.includes(user.id)) redirect(localizePath("/", locale))
 
-  const [{ data: cronSchedules, error: cronError }, { data: bookings, error: bookingsError }, isGMLive] = await Promise.all([
+  const [{ data: cronSchedules, error: cronError }, { data: bookings, error: bookingsError }, isGMLive, totalDials] = await Promise.all([
     supabaseAdmin.rpc("get_cron_schedules"),
     supabaseAdmin
       .from("bookings")
@@ -30,6 +32,7 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
       .order("booking_date", { ascending: true })
       .order("booking_time_MSK", { ascending: true }),
     getIsGMLive(),
+    getSMMATotalCalls(user),
   ])
 
   if (cronError) {
@@ -48,6 +51,7 @@ export async function AdminDashboardPageView({ locale }: { locale: TLocale }) {
       bookingsLoadError={Boolean(bookingsError)}
       cronSchedulesLoadError={Boolean(cronError)}
       isGMLive={isGMLive}
+      totalDials={totalDials}
     />
   )
 }
