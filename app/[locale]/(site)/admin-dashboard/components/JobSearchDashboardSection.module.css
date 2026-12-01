@@ -1,0 +1,372 @@
+.dashboard {
+  --job-border: #292d32;
+  --job-panel: #111316;
+  --job-text: #f4f6f7;
+  --job-muted: #a6acb4;
+  --job-lime: #b6f448;
+  container: job-search / inline-size;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--job-text);
+}
+
+.dashboard [data-tone="applications"] { --metric-accent: var(--job-lime); }
+.dashboard [data-tone="interviews"] { --metric-accent: #38d7f6; }
+.dashboard [data-tone="offers"] { --metric-accent: #db91ff; }
+
+.hero,
+.chartCard,
+.summary,
+.history {
+  min-width: 0;
+  border: 1px solid var(--job-border);
+  border-radius: 0.875rem;
+  background: var(--job-panel);
+  box-shadow: inset 0 1px 0 #ffffff08, 0 2px 6px #0003;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(0.875rem, 3cqi, 1.5rem);
+  background:
+    radial-gradient(ellipse at 86% 32%, #a9eb2311, transparent 56%),
+    linear-gradient(125deg, #151817, #101214 60%, #111417);
+}
+
+.heroHeader,
+.titleGroup,
+.chartHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.heroHeader {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.titleIcon,
+.metricIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--job-border);
+  border-radius: 0.6875rem;
+  background: linear-gradient(150deg, #23272a, #17191c);
+  color: var(--metric-accent);
+  font-size: 1.25rem;
+}
+
+.titleIcon {
+  width: clamp(2.75rem, 6cqi, 3.75rem);
+  border-color: #b6f44880;
+  border-radius: 50%;
+  background: #b6f4480f;
+  color: var(--job-lime);
+  font-size: 1.5rem;
+}
+
+.hero .title {
+  margin: 0;
+  color: var(--job-text);
+  font: inherit;
+  font-size: clamp(1.625rem, 4.5cqi, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.snapshot {
+  margin: 0.375rem 0 0;
+  color: var(--job-muted);
+  font-size: 0.875rem;
+}
+
+.hero .profileLink {
+  min-height: 2.25rem;
+  border-color: #444a4a;
+  background: #1b1e20;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.hero .profileLink:hover {
+  border-color: #818a75;
+  background: #24292a;
+}
+
+.heroBody,
+.charts {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.metrics {
+  display: grid;
+  align-content: center;
+  margin: 0;
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  min-height: 3.625rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.metric + .metric { border-top: 1px solid var(--job-border); }
+
+.metric dt {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2cqi, 1rem);
+  font-size: clamp(0.875rem, 2.4cqi, 1.125rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.metricValue {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  margin: 0;
+  color: var(--job-text);
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 4.5cqi, 2.75rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.metricValue > span:first-child { color: inherit; }
+
+.delta {
+  color: var(--job-lime);
+  font-size: max(0.75rem, 0.48em);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.delta[data-zero="true"] { color: var(--job-muted); }
+
+.illustration {
+  position: relative;
+  display: none;
+  min-height: 12.5rem;
+  background: radial-gradient(circle, #c0cb9c45 1px, transparent 1.5px) right center / 0.75rem 0.75rem;
+  background-repeat: round;
+}
+
+.illustrationWindow {
+  position: absolute;
+  inset: 0.125rem 7% 0.5rem 21%;
+  display: grid;
+  align-content: center;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border: 1px solid #3c4246;
+  border-radius: 0.875rem;
+  background: linear-gradient(150deg, #202423, #111315 70%);
+  box-shadow: 0 0 1.75rem 0.875rem #111514, 0 0.875rem 1.5rem #0006;
+  transform: perspective(35rem) rotateY(-12deg) rotateZ(-2deg);
+}
+
+.illustrationControls {
+  display: flex;
+  gap: 0.3125rem;
+  padding: 0.125rem 0 0.25rem 0.125rem;
+}
+
+.illustrationControls i {
+  width: 0.375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #656b6a;
+}
+
+.illustrationRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #272d2e;
+  border-radius: 0.4375rem;
+  background: #1a1e20;
+  color: var(--metric-accent);
+}
+
+.illustrationAvatar,
+.illustrationStatus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.illustrationStatus {
+  width: 2.5rem;
+  aspect-ratio: 2;
+  border-radius: 1rem;
+}
+
+.illustrationLines {
+  display: grid;
+  flex: 1;
+  gap: 0.3125rem;
+}
+
+.illustrationLines i {
+  width: 80%;
+  height: 0.3125rem;
+  border-radius: 1rem;
+  background: #565d61;
+}
+
+.illustrationLines i + i { width: 55%; }
+
+.illustrationLens {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 7%;
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 10cqi, 7rem);
+  aspect-ratio: 1;
+  border: 3px double var(--job-lime);
+  border-radius: 50%;
+  background: radial-gradient(circle, #26371f, #131913 76%);
+  box-shadow: inset 0 0 0.75rem #b6f44840, 0 0 1.5rem #b6f44836;
+  color: var(--job-lime);
+  font-size: clamp(2rem, 4cqi, 3.25rem);
+  transform: rotate(12deg);
+}
+
+.illustrationLens::after {
+  position: absolute;
+  top: 89%;
+  right: 73%;
+  width: 0.6875rem;
+  height: 42%;
+  border: 1px solid var(--job-lime);
+  border-radius: 0.5rem;
+  background: #1b2616;
+  content: "";
+  transform: rotate(34deg);
+  transform-origin: top center;
+}
+
+.chartCard,
+.summary,
+.history {
+  padding: clamp(0.75rem, 2cqi, 1.125rem);
+}
+
+.chartCard {
+  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--metric-accent) 6%, transparent), transparent 62%), var(--job-panel);
+}
+
+.chartHeader { margin-bottom: 0.625rem; }
+
+.chartHeader h2,
+.history h2 {
+  margin: 0;
+  color: var(--job-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chartHeader .metricValue {
+  margin-top: 0.125rem;
+  color: var(--metric-accent);
+  font-size: clamp(1.5rem, 3.5cqi, 2rem);
+}
+
+.tooltip {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #444a51;
+  border-radius: 0.5rem;
+  background: #1d2024;
+  color: var(--job-muted);
+  font-size: 0.875rem;
+}
+
+.tooltip > span { color: inherit; }
+.tooltip strong { color: var(--job-text); }
+.tooltip b { color: var(--metric-accent); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.summary dt,
+.history p {
+  color: var(--job-muted);
+  font-size: 0.875rem;
+}
+
+.summary dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.history p { margin: 0.375rem 0 0.75rem; }
+
+.historyScroll { overflow-x: auto; }
+.historyScroll:focus-visible { outline: 2px solid var(--job-lime); }
+
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.historyTable th,
+.historyTable td {
+  border-bottom: 1px solid var(--job-border);
+  padding: 0.5rem 0.625rem;
+}
+
+.historyTable thead th {
+  color: var(--job-muted);
+  font-weight: 500;
+}
+
+.historyTable tbody th {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.historyTable small { color: var(--job-muted); }
+.historyTable [data-positive="true"] { color: var(--metric-accent); }
+
+@container job-search (min-width: 41rem) {
+  .heroBody { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .illustration { display: block; }
+  .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

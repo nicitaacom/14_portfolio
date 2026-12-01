@@ -3,9 +3,11 @@ export interface TJobSearchMonth {
   month: string
   totalApplications: number
   totalInterviews: number
-  /** null for the first snapshot: its cumulative total is not a monthly result. */
+  totalJobOffers: number | null
+  /** Monthly additions require adjacent snapshots with counts for the metric. */
   applicationsAdded: number | null
   interviewsAdded: number | null
+  jobOffersAdded: number | null
   /** Interviews added / applications added × 100. null for baseline or no applications. */
   conversionRate: number | null
 }

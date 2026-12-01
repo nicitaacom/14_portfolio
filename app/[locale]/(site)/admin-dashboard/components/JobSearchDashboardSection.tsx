@@ -1,66 +1,174 @@
 "use client"
 
 import { memo } from "react"
-import { jobSearchStats, jobSearchStatsError } from "../data/jobSearchStats"
-import { ApplicationsDeltaChart } from "./ApplicationsDeltaChart"
+import { FiBriefcase, FiCalendar, FiFileText, FiUser } from "react-icons/fi"
 import { useCurrentLocale, useScopedI18n } from "@/locales/client"
+import { jobSearchStats, jobSearchStatsError } from "../data/jobSearchStats"
 import { adminUi } from "./AdminUI"
+import { JobSearchTrendChart } from "./JobSearchTrendChart"
+import styles from "./JobSearchDashboardSection.module.css"
 
 const AVATAR_DOC_URL = "https://docs.google.com/document/d/1KnNw5OJ6iL7-ZSGpE74MYBMUUARHin3KnETWWKDuywc/edit?tab=t.0"
+
+const trendMetrics = [
+  { tone: "applications", label: "jobSearchApplications", icon: FiFileText, total: "totalApplications", added: "applicationsAdded" },
+  { tone: "interviews", label: "interviews", icon: FiCalendar, total: "totalInterviews", added: "interviewsAdded" },
+] as const
+
+const metrics = [
+  ...trendMetrics,
+  { tone: "offers", label: "jobOffers", icon: FiBriefcase, total: "totalJobOffers", added: "jobOffersAdded" },
+] as const
+
+function MonthlyDelta({ value, label, format }: { value: number | null; label: string; format: (value: number) => string }) {
+  if (value === null) return null
+
+  return (
+    <span className={styles.delta} data-zero={value === 0} title={label}>
+      <span className="sr-only"> {label} </span>{format(value)}
+    </span>
+  )
+}
+
+function JobSearchIllustration() {
+  return (
+    <div className={styles.illustration} aria-hidden="true">
+      <div className={styles.illustrationWindow}>
+        <div className={styles.illustrationControls}><i /><i /><i /></div>
+        {metrics.map(({ tone, icon: Icon }) => (
+          <div className={styles.illustrationRow} data-tone={tone} key={tone}>
+            <span className={styles.illustrationAvatar}><FiUser /></span>
+            <span className={styles.illustrationLines}><i /><i /></span>
+            <span className={styles.illustrationStatus}><Icon /></span>
+          </div>
+        ))}
+      </div>
+      <div className={styles.illustrationLens}><FiBriefcase /></div>
+    </div>
+  )
+}
 
 export const JobSearchDashboardSection = memo(function JobSearchDashboardSection() {
   const t = useScopedI18n("adminConsole")
   const locale = useCurrentLocale()
-  const number = new Intl.NumberFormat(locale === "ua" ? "uk" : locale, { maximumFractionDigits: 1 })
-  const percentage = new Intl.NumberFormat(locale === "ua" ? "uk" : locale, { maximumFractionDigits: 2 })
-  const date = new Intl.DateTimeFormat(locale === "ua" ? "uk" : locale, { month: "short", year: "numeric", timeZone: "UTC" })
-  const monthLabel = (month: string) => date.format(new Date(month + "-01T00:00:00Z"))
+  const intlLocale = locale === "ua" ? "uk" : locale
+  const number = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 1 })
+  const signed = new Intl.NumberFormat(intlLocale, { signDisplay: "exceptZero" })
+  const percentage = new Intl.NumberFormat(intlLocale, { style: "percent", maximumFractionDigits: 2 })
+  const date = new Intl.DateTimeFormat(intlLocale, { month: "short", year: "numeric", timeZone: "UTC" })
+  const monthLabel = (month: string) => date.format(new Date(`${month}-01T00:00:00Z`))
   const latest = jobSearchStats.at(-1)
-  const measured = jobSearchStats.filter(month => month.applicationsAdded !== null)
-  const rates = measured.flatMap(month => month.conversionRate === null ? [] : [month.conversionRate])
-  const average = (values: number[]) => values.length ? number.format(values.reduce((sum, value) => sum + value, 0) / values.length) : "—"
+  const average = (values: number[], formatter: Intl.NumberFormat, scale = 1) => values.length
+    ? formatter.format(values.reduce((sum, value) => sum + value, 0) / values.length / scale)
+    : "—"
+  const summary = [
+    { label: "monthsTracked", value: number.format(jobSearchStats.length) },
+    { label: "avgApplications", value: average(jobSearchStats.flatMap(month => month.applicationsAdded ?? []), number) },
+    { label: "avgInterviews", value: average(jobSearchStats.flatMap(month => month.interviewsAdded ?? []), number) },
+    { label: "avgConversionRate", value: average(jobSearchStats.flatMap(month => month.conversionRate ?? []), percentage, 100) },
+  ] as const
+  const formatCount = (value: number | null) => value === null ? "—" : number.format(value)
+  const formatDelta = (value: number | null) => value === null ? "—" : signed.format(value)
+  const monthlyChange = t("monthlyChange")
 
   return (
-    <div className={adminUi.stack}>
-      <div className={adminUi.toolbar}>
-        <p className={adminUi.muted}>{t("jobSearchSubtitle")}</p>
-        <a className={adminUi.button} href={AVATAR_DOC_URL} rel="noopener noreferrer" target="_blank">{t("avatarDocLink")}</a>
+    <div className={styles.dashboard}>
+      <div className={styles.hero}>
+        <header className={styles.heroHeader}>
+          <div className={styles.titleGroup}>
+            <span className={styles.titleIcon}><FiBriefcase aria-hidden="true" /></span>
+            <div>
+              <h1 className={styles.title}>{t("jobSearchTitle")}</h1>
+              {latest && <p className={styles.snapshot}>{t("jobSearchDataAsOf", { date: monthLabel(latest.month) })}</p>}
+            </div>
+          </div>
+          <a className={`${adminUi.button} ${styles.profileLink}`} href={AVATAR_DOC_URL} rel="noopener noreferrer" target="_blank">
+            {t("avatarDocLink")}
+          </a>
+        </header>
+
+        {jobSearchStatsError ? <p className={adminUi.error} role="alert">{t("jobSearchInvalidData")}</p> : !latest ? (
+          <p className={adminUi.empty}>{t("noJobSearchData")}</p>
+        ) : (
+          <div className={styles.heroBody}>
+            <dl className={styles.metrics}>
+              {metrics.map(({ tone, label, icon: Icon, total, added }) => (
+                <div className={styles.metric} data-tone={tone} key={tone}>
+                  <dt><span className={styles.metricIcon}><Icon aria-hidden="true" /></span>{t(label)}</dt>
+                  <dd className={styles.metricValue}>
+                    <span>{formatCount(latest[total])}</span>
+                    <MonthlyDelta value={latest[added]} label={monthlyChange} format={signed.format} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <JobSearchIllustration />
+          </div>
+        )}
       </div>
 
-      {jobSearchStatsError ? <p className={adminUi.error} role="alert">{t("jobSearchInvalidData")}</p> : !latest ? (
-        <p className={adminUi.empty}>{t("noJobSearchData")}</p>
-      ) : (
+      {latest && !jobSearchStatsError && (
         <>
-          <p className={adminUi.eyebrow}>{t("jobSearchDataAsOf", { date: monthLabel(latest.month) })}</p>
-          <dl className={`${adminUi.metrics} laptop:grid-cols-3`}>
-            {[["totalApplications", number.format(latest.totalApplications)], ["totalInterviews", number.format(latest.totalInterviews)], ["monthsTracked", jobSearchStats.length], ["avgApplications", average(measured.map(month => month.applicationsAdded!))], ["avgInterviews", average(measured.map(month => month.interviewsAdded!))], ["avgConversionRate", rates.length ? percentage.format(rates.reduce((sum, rate) => sum + rate, 0) / rates.length) + "%" : "—"]].map(([label, value]) => <div key={String(label)}><dt className="font-typewriter text-[10px] uppercase tracking-[1px] text-[var(--3d-dot-c-a8b1b9)]">{t(label as "totalApplications")}</dt><dd className="mt-xs text-[25px] leading-tight text-[var(--3d-dot-c-eff3f6)] tablet:text-[31px]">{value}</dd></div>)}
+          <div className={styles.charts}>
+            {trendMetrics.map(({ tone, label, icon: Icon, total, added }) => (
+              <section className={styles.chartCard} data-tone={tone} key={tone}>
+                <header className={styles.chartHeader}>
+                  <span className={styles.metricIcon}><Icon aria-hidden="true" /></span>
+                  <div>
+                    <h2>{t(label)}</h2>
+                    <p className={styles.metricValue}>
+                      <span>{formatCount(latest[total])}</span>
+                      <MonthlyDelta value={latest[added]} label={monthlyChange} format={signed.format} />
+                    </p>
+                  </div>
+                </header>
+                <JobSearchTrendChart
+                  label={t(label)}
+                  formatMonth={monthLabel}
+                  formatNumber={number.format}
+                  formatDelta={signed.format}
+                  monthlyChange={monthlyChange}
+                  points={jobSearchStats.map(month => ({ month: month.month, total: month[total], added: month[added] }))}
+                />
+              </section>
+            ))}
+          </div>
+
+          <dl className={styles.summary}>
+            {summary.map(({ label, value }) => (
+              <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>
+            ))}
           </dl>
-          <ApplicationsDeltaChart months={jobSearchStats} />
-          <section className={adminUi.panel}>
-            <header className={adminUi.panelHeader}>
-              <h3 className={adminUi.heading}>{t("jobSearchHistory")}</h3>
-            </header>
-            <p className={adminUi.muted}>{t("baselineDescription")}</p>
-            <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={t("jobSearchHistory")}>
-              <table className="w-full border-collapse text-left text-[12px] [&_td]:border-b [&_td]:border-[var(--3d-dot-c-343f48)] [&_td]:p-sm [&_td]:text-[var(--3d-dot-c-d2dde6)] [&_th]:border-b [&_th]:border-[var(--3d-dot-c-4a555e)] [&_th]:p-sm [&_th]:text-[10px] [&_th]:font-normal [&_th]:text-[var(--3d-dot-c-9eadb9)]">
-                <thead><tr>
-                  <th scope="col">{t("month")}</th>
-                  <th scope="col">{t("monthlyApplications")}</th>
-                  <th scope="col">{t("monthlyInterviews")}</th>
-                  <th scope="col">{t("conversionRate")}</th>
-                  <th scope="col">{t("cumulativeApplications")}</th>
-                  <th scope="col">{t("cumulativeInterviews")}</th>
-                </tr></thead>
-                <tbody>{[...jobSearchStats].reverse().map(month => (
-                  <tr key={month.month}>
-                    <th scope="row">{monthLabel(month.month)}{month.applicationsAdded === null && <small className={adminUi.muted}> · {t("baseline")}</small>}</th>
-                    <td>{month.applicationsAdded === null ? "—" : number.format(month.applicationsAdded)}</td>
-                    <td>{month.interviewsAdded === null ? "—" : number.format(month.interviewsAdded)}</td>
-                    <td>{month.conversionRate === null ? "—" : percentage.format(month.conversionRate) + "%"}</td>
-                    <td>{number.format(month.totalApplications)}</td>
-                    <td>{number.format(month.totalInterviews)}</td>
+
+          <section className={styles.history}>
+            <h2>{t("jobSearchHistory")}</h2>
+            <p>{t("baselineDescription")}</p>
+            <div className={styles.historyScroll} tabIndex={0} role="region" aria-label={t("jobSearchHistory")}>
+              <table className={styles.historyTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">{t("month")}</th>
+                    <th scope="col">{t("monthlyApplications")}</th>
+                    <th scope="col">{t("monthlyInterviews")}</th>
+                    <th scope="col">{t("monthlyJobOffers")}</th>
+                    <th scope="col">{t("conversionRate")}</th>
+                    <th scope="col">{t("cumulativeApplications")}</th>
+                    <th scope="col">{t("cumulativeInterviews")}</th>
+                    <th scope="col">{t("cumulativeJobOffers")}</th>
                   </tr>
-                ))}</tbody>
+                </thead>
+                <tbody>
+                  {[...jobSearchStats].reverse().map(month => (
+                    <tr key={month.month}>
+                      <th scope="row">{monthLabel(month.month)}{month.applicationsAdded === null && <small> · {t("baseline")}</small>}</th>
+                      {metrics.map(({ tone, added }) => (
+                        <td data-tone={tone} data-positive={(month[added] ?? 0) > 0} key={tone}>{formatDelta(month[added])}</td>
+                      ))}
+                      <td>{month.conversionRate === null ? "—" : percentage.format(month.conversionRate / 100)}</td>
+                      {metrics.map(({ tone, total }) => <td key={tone}>{formatCount(month[total])}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
               </table>
             </div>
           </section>

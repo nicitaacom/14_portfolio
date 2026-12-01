@@ -53,14 +53,30 @@ test("job-search gaps are not presented as single-month growth, including across
   assert.equal(data[2].interviewsAdded, 1)
 })
 
+test("offer deltas require offer totals in consecutive months and preserve measured zeros", () => {
+  const { data, error } = buildJobSearchStats({
+    "01.2026": { amount_applies: 100, interviews: 1 },
+    "02.2026": { amount_applies: 110, interviews: 1, job_offers: 0 },
+    "03.2026": { amount_applies: 120, interviews: 1, job_offers: 0 },
+    "05.2026": { amount_applies: 160, interviews: 3, job_offers: 2 },
+    "06.2026": { amount_applies: 170, interviews: 4, job_offers: 3 },
+  })
+
+  assert.equal(error, null)
+  assert.deepEqual(data.map(month => month.totalJobOffers), [null, 0, 0, 2, 3])
+  assert.deepEqual(data.map(month => month.jobOffersAdded), [null, null, 0, null, 1])
+})
+
 test("job-search invalid months, missing interviews, nonfinite values, and decreasing totals return an error", () => {
   const invalidSources = [
     { "13.2026": { amount_applies: 100, interviews: 1 } },
     { "01.2026": { amount_applies: 100, appointments: 1 } },
     { "01.2026": { amount_applies: Number.NaN, interviews: 1 } },
     { "01.2026": { amount_applies: 100, interviews: -1 } },
+    { "01.2026": { amount_applies: 100, interviews: 1, job_offers: -1 } },
     { "01.2026": { amount_applies: 100, interviews: 2 }, "02.2026": { amount_applies: 99, interviews: 3 } },
     { "01.2026": { amount_applies: 100, interviews: 2 }, "02.2026": { amount_applies: 110, interviews: 1 } },
+    { "01.2026": { amount_applies: 100, interviews: 2, job_offers: 1 }, "03.2026": { amount_applies: 110, interviews: 2, job_offers: 0 } },
   ]
   for (const source of invalidSources) {
     const result = buildJobSearchStats(source)

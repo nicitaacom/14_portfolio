@@ -20,10 +20,12 @@ export const applications = {
   "11.2026": {
     amount_applies: 9917, // Amount applies: 1863
     interviews: 32, // 
+    job_offers: 0,
   },
   "10.2026": {
     amount_applies: 9470, // Amount applies: 1416
     interviews: 32, // 1 show - 1 no show - 2 canceled
+    job_offers: 0,
   },
   "09.2026": {
     amount_applies: 9213, // Amount applies: 1159
