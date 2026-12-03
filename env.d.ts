@@ -19,6 +19,9 @@ declare global {
 
       ADMIN_USER_ID_ARR: string
       ADMIN_PASSWORD: string
+      JOB_QUESTIONS_ENCRYPTION_KEY?: string
+      // Optional, for links signed before the app started deriving its signing key.
+      JOB_QUESTIONS_SIGNING_SECRET?: string
 
       GOOGLE_DIALS_CLIENT_ID: string
       GOOGLE_DIALS_CLIENT_SECRET: string

@@ -1060,3 +1060,17 @@ keys-check:14:last-alert   names + sentAt  what was already reported, so it stay
 
 `14` is in every key because projects 14/19/23/28/29 share one Upstash database. See
 `app/libs/keysCheckRedis.ts`.
+
+## Job Questions
+
+1. Apply [the Job Questions migration](supabase/migrations/20261202000000_job_question_links.sql). This file creates the table, submission function, and encryption check. If an earlier copy was already applied, rerun this SQL after the server is running with answer encryption configured. Use the existing Supabase server credentials and `ADMIN_USER_ID_ARR` allowlist.
+2. Set `JOB_QUESTIONS_ENCRYPTION_KEY` in the server environment. For a fresh setup, generate the 64 hexadecimal characters with `openssl rand -hex 32`. The app uses that value to encrypt answers and derives a separate key to sign links. Keep the same value across deployments so saved answers and shared links stay usable. The old `JOB_QUESTIONS_SIGNING_SECRET` is optional and only needed to keep previously shared links signed with it working. If the old secret is gone, use **Copy link** to get the updated URL for an available questionnaire.
+3. Open **Admin dashboard → Job Questions**. The first ChatGPT prompt produces the JSON the editor accepts. Create a link and copy the URL to share it. The URL grants access to the form, so share it with its intended recipient. A completed response can be opened and copied for the second prompt, which updates a copy of the Tampermonkey script.
+
+Each link stores its own immutable question set. The public form adds the standard contact fields to that saved set. The submission function updates an available row once and saves its answers and both consent records in that same update. The two records save the displayed wording, acceptance and wording version. The completion timestamp applies to both. Increment the consent version if the checkbox wording changes.
+
+After a successful submission, the server sends a Telegram notice using the existing `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. The notice includes the link reference. Telegram failures are logged separately from the completed submission. The Job Questions list updates when it regains focus and every ten seconds while visible. Completed rows show their submission time and a button to open the saved answers.
+
+The server encrypts new answers with AES-256-GCM before saving them in the existing `answers` column. The database checks the stored format, and the admin endpoint authenticates the ciphertext when it decrypts it after checking the admin allowlist. Previously saved plaintext responses remain readable and require a separate backfill to encrypt at rest.
+
+Review the legal wording and actual processing arrangements before public use. The operator manages retention and erasure for the service-delivery period. Copying a response uses the clipboard. Sharing with AI providers and hiring companies is a separate manual workflow.
