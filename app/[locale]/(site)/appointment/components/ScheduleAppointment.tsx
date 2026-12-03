@@ -24,6 +24,7 @@ export function ScheduleAppointment() {
     availabilityServerNow, availabilityReceivedAt, availabilityNoticeCode, setAvailabilityNoticeCode, setStep } = useAppointmentStore()
   const { openModal } = useModalsStore()
   const t = useScopedI18n("appointment.page")
+  const interfaceT = useScopedI18n("interfaceText")
   const availabilityT = useScopedI18n("appointment.availability")
   const toastT = useScopedI18n("toast")
   const toast = useToast()
@@ -150,7 +151,7 @@ export function ScheduleAppointment() {
                 <h2 className="text-[1.35rem] font-bold leading-tight text-secondary">{t("pickYourDay")}</h2>
                 <span className="text-sm text-secondary-foreground/80">
                   <span className="tablet:hidden">{selectedDisplay?.date ?? displayDayKey}</span>
-                  <span className="hidden tablet:inline">{selectedDisplay ? `${selectedDisplay.date} at ${selectedDisplay.time} ${selectedTimezone}` : displayDayKey}</span>
+                  <span className="hidden tablet:inline">{selectedDisplay ? interfaceT("appointmentTime", { ...selectedDisplay, zone: selectedTimezone }) : displayDayKey}</span>
                 </span>
               </div>
               <p className="mt-xs max-w-[32rem] text-sm leading-relaxed text-secondary-foreground/75">{t("dailyLimit", { count: 2 })}</p>

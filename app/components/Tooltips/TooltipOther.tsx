@@ -20,7 +20,7 @@ export function TooltipOther() {
       <div className="flex flex-col justify-start items-center gap-y-sm w-[250px] h-fit">
         <Skill
           id={5.1} // Why do I need id here? (5.1 because its fifth skill)
-          label="Github Desktop"
+          label="GitHub Desktop"
           hours={0}
           labelClassName="min-w-[55%]"
           tooltip

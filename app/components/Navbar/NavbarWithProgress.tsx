@@ -43,7 +43,7 @@ export function NavbarWithProgress({ userId, is_live_call }: NavbarWithProgressP
       <HalloweenFrameOrnaments variant="navbar" />
       <div className="navbar-left-shadow flex items-center pr-md line">
         <Link
-          data-text="Portfolio"
+          data-text={t("portfolio")}
           href={localizePath("/", locale)}
           className="text-shadow navbar-engraved text-lg text-secondary before:text-secondary">
           {t("portfolio")}

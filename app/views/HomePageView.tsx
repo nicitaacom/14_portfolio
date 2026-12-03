@@ -66,9 +66,9 @@ export function HomePageView() {
           className="flex w-full flex-col items-center justify-between gap-lg px-sm
       tablet:px-md desktop:h-[40rem] desktop:max-w-[80%] desktop:flex-row">
           <ul className="workbench-board flex flex-col gap-y-sm rounded-[4px] p-md">
-            <Skill id={1} label="html&css" hours={hours.htmlcss} />
+            <Skill id={1} label="HTML & CSS" hours={hours.htmlcss} />
             <Skill id={2} label="React" hours={hours.next + hours.vite} tooltip tooltiptext={<TooltipReact />} />
-            <Skill id={4} label="Next" hours={hours.next} />
+            <Skill id={4} label="Next.js" hours={hours.next} />
             <Skill id={3} label="TypeScript" hours={hours.typescript} />
             <Skill
               id={5}
@@ -80,7 +80,7 @@ export function HomePageView() {
           </ul>
 
           <div className="new-year-home-panel machine-panel flex h-[520px] w-full max-w-[650px] flex-col p-md desktop:text-start">
-            <h1 data-text="WEB Frontend developer" className="text-shadow text-lg before:text-secondary">
+            <h1 data-text={t("role")} className="text-shadow text-lg before:text-secondary">
               {t("role")}
             </h1>
             <p className="text-sm font-bold text-secondary-foreground/60">nicitaacom</p>

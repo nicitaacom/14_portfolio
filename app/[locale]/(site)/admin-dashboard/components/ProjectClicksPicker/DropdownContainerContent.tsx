@@ -13,7 +13,7 @@ export function DropdownContainerContent({ isShowDropdown, selectedProjectName }
       <Image
         className={twMerge("h-[16px] w-[16px] transition-transform duration-200", isShowDropdown && "rotate-180")}
         src="/tringle.png"
-        alt="Dropdown arrow"
+        alt=""
         width={16}
         height={16}
       />

@@ -25,7 +25,7 @@ export function DropdownContainerContent({
           isShowDropdown && "rotate-180",
         )}
         src="/tringle.png"
-        alt="Dropdown arrow"
+        alt=""
         width={18}
         height={18}
       />

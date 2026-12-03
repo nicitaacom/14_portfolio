@@ -2,6 +2,8 @@
 
 import Link from "next/link"
 import { publicRepos } from "@/data/repos"
+import { useScopedI18n } from "@/locales/client"
+import type en from "@/locales/en"
 import { useSlider } from "@/hooks"
 import { memo, useCallback, useEffect, useRef } from "react"
 import { NavbarWaves, type NavbarWavesHandle } from "./NavbarWaves"
@@ -13,6 +15,8 @@ const NavbarProjectItem = memo(function NavbarProjectItem({
   onLinkClick: (event: React.MouseEvent<HTMLAnchorElement>) => void
   repo: (typeof publicRepos)[number]
 }) {
+  const t = useScopedI18n("navbarProjects")
+  const name = `p${repo.id}` as keyof typeof en.navbarProjects
   return <li className="flex flex-col items-center gap-y-[2px] w-[10rem] select-none">
     <p className="machine-slot font-typewriter text-xs tracking-[0.12em] px-sm py-xs text-secondary-foreground">
       {repo.id}
@@ -23,7 +27,7 @@ const NavbarProjectItem = memo(function NavbarProjectItem({
       href={repo.url}
       onClick={onLinkClick}
       target="_blank">
-      {repo.description}
+      {t(name)}
     </Link>
   </li>
 })

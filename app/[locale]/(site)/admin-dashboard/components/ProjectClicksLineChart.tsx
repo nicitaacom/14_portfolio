@@ -37,6 +37,7 @@ function CustomTooltip({
   payload?: { value: number }[]
   label?: string
 }) {
+  const t = useScopedI18n("adminConsole")
   if (!active || !payload?.length) return null
 
   return (
@@ -44,7 +45,7 @@ function CustomTooltip({
       <p className="mb-xs text-[10px] uppercase tracking-[0.14em] text-secondary-foreground/70">{label}</p>
       <p className="text-sm font-medium text-secondary">
         {numberFormatter.format(payload[0].value)}{" "}
-        <span className="text-[10px] uppercase tracking-[0.12em] text-secondary-foreground/70">clicks</span>
+        <span className="text-[10px] uppercase tracking-[0.12em] text-secondary-foreground/70">{t("clicks")}</span>
       </p>
     </div>
   )

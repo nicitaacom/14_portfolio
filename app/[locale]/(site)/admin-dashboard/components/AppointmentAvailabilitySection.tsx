@@ -440,6 +440,7 @@ export const AppointmentAvailabilitySection = memo(function AppointmentAvailabil
   }
 
   const zoneChoices = [...new Set(["Europe/Moscow", localTimezone])]
+  const interfaceT = useScopedI18n("interfaceText")
   const zoneLabel = timezone === "Europe/Moscow" ? "MSK" : moment.tz(timezone).format("z")
   const today = moment().tz(timezone).format("YYYY-MM-DD")
   const tomorrow = moment().tz(timezone).add(1, "day").format("YYYY-MM-DD")
@@ -455,7 +456,7 @@ export const AppointmentAvailabilitySection = memo(function AppointmentAvailabil
           </div>
           <div className="flex flex-wrap items-center gap-xs tablet:ml-sm tablet:border-l tablet:border-[var(--3d-dot-c-43494f)] tablet:pl-sm">
             <div className={`${adminUi.segmented} !gap-0`} role="group" aria-label={t("adminTimeZone")}>
-              {zoneChoices.map((zone, index) => <button key={zone} className="admin-availability-control px-sm" type="button" aria-pressed={timezone === zone} title={zone} disabled={mutating} onClick={() => { setSelected([]); setTimezone(zone) }}>{index === 0 ? "MSK" : "Local"}</button>)}
+              {zoneChoices.map((zone, index) => <button key={zone} className="admin-availability-control px-sm" type="button" aria-pressed={timezone === zone} title={zone} disabled={mutating} onClick={() => { setSelected([]); setTimezone(zone) }}>{index === 0 ? "MSK" : interfaceT("localTime")}</button>)}
             </div>
             <span className={`${adminUi.muted} font-typewriter text-[10px]`}>{timezone}</span>
           </div>
