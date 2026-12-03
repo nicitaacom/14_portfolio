@@ -4,7 +4,7 @@ import Link from "next/link"
 import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import gsap from "gsap"
-import { FiActivity, FiArrowUpRight, FiBriefcase, FiCalendar, FiChevronRight, FiClock, FiExternalLink, FiLock, FiPhone } from "react-icons/fi"
+import { FiActivity, FiArrowUpRight, FiBriefcase, FiCalendar, FiChevronRight, FiClipboard, FiClock, FiExternalLink, FiLock, FiPhone } from "react-icons/fi"
 import { useCurrentLocale, useScopedI18n } from "@/locales/client"
 import { localizePath } from "@/locales/helpers"
 import type { SMMATotalCalls } from "@/libs/smmaGoogleDrive"
@@ -14,6 +14,7 @@ import { toggleIsGMAction } from "../actions/toggleIsGMAction"
 import type { TBookingRow } from "./types/TBookingRow"
 import type { TCronScheduleRow } from "./types/TCronScheduleRow"
 import { JobSearchDashboardSection } from "./components/JobSearchDashboardSection"
+import { JobQuestionsDashboardSection } from "./components/JobQuestionsDashboardSection"
 import { SMMADashboardSection } from "./components/SMMADashboardSection"
 import { ProjectClicksDashboardSection } from "./components/ProjectClicksDashboardSection"
 import { UTMStatsDashboardSection } from "./components/UTMStatsDashboardSection"
@@ -41,6 +42,7 @@ const sections = [
   { id: "project-links", title: "projectLinks", description: "projectLinksDescription", icon: FiArrowUpRight },
   { id: "job-search", title: "jobSearch", description: "jobSearchDescription", icon: FiBriefcase },
   { id: "smma", title: "smma", description: "smmaDescription", icon: FiPhone },
+  { id: "job-questions", title: "jobQuestions", description: "jobQuestionsDescription", icon: FiClipboard },
   { id: "bookings", title: "bookings", description: "bookingsDescription", icon: FiCalendar },
   { id: "availability", title: "availability", description: "availabilityDescription", icon: FiCalendar },
   { id: "schedules", title: "schedules", description: "schedulesDescription", icon: FiClock },
@@ -249,6 +251,7 @@ export function AdminDashboardClient({ bookings, cronSchedules, userId, bookings
             {activeSection === "traffic" && <UTMStatsDashboardSection />}
             {activeSection === "project-links" && <ProjectClicksDashboardSection />}
             {activeSection === "job-search" && <JobSearchDashboardSection />}
+            {activeSection === "job-questions" && <JobQuestionsDashboardSection />}
             {activeSection === "smma" && <SMMADashboardSection totalDials={totalDials} sentEmails={sentEmails} />}
             {activeSection === "bookings" && <BookedAppointmentsSection bookings={bookings} loadError={bookingsLoadError} />}
             {activeSection === "availability" && <AppointmentAvailabilitySection />}

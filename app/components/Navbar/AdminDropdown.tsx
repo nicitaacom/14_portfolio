@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useRef, useState } from "react"
 import { BiSolidDownArrow } from "react-icons/bi"
 import { twMerge } from "tailwind-merge"
@@ -62,11 +61,12 @@ export function AdminDropdown({ isGMLive }: AdminDropdownProps) {
             <GMCheckbox isGMLive={isGMLive} />
           </div>
 
-          <Link
+          {/* Start a new document so public analytics scripts do not carry over. */}
+          <a
             href={localizePath("/admin-dashboard", locale)}
             className="site-admin-option machine-slot flex h-[36px] items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent px-sm text-sm text-secondary transition-colors duration-300 hover:border-cta hover:brightness-125">
             {t("openAdminDashboard")}
-          </Link>
+          </a>
         </div>
       </div>
     </div>
