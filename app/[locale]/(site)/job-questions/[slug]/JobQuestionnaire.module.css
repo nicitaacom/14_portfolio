@@ -1,0 +1,224 @@
+:global(.site-root):has(.page) {
+  background:
+    linear-gradient(90deg, rgb(142 174 199 / 0.045) 1px, transparent 1px) center top / 48px 48px,
+    linear-gradient(rgb(142 174 199 / 0.045) 1px, transparent 1px) center top / 48px 48px,
+    radial-gradient(ellipse at 50% 0, #142333, #090e16 68%);
+  background-attachment: fixed;
+}
+
+:global(.site-root):has(.page) :global(.seasonal-backdrop) {
+  display: none;
+}
+
+:global(.site-root):has(main.page) :global(.site-navbar) {
+  border: 0;
+  border-bottom: 1px solid #27384a;
+  border-radius: 0;
+  background: #101923;
+  box-shadow: none;
+}
+
+:global(.site-root):has(main.page) :global(.site-navbar)::before,
+:global(.site-root):has(main.page) :global(.navbar-wave-canvas),
+:global(.site-root):has(main.page) :global(.new-year-ambience-toggle),
+:global(.site-root):has(main.page) :global(.hazard-rail)::before,
+:global(.site-root):has(main.page) :global(.hazard-rail-progress)::after {
+  display: none;
+}
+
+:global(.site-root):has(main.page) :global(.navbar-engraved) {
+  color: #d8e6ee;
+  font-family: inherit;
+  text-shadow: none;
+}
+
+:global(.site-root):has(main.page) :global(.navbar-repo-wavefield) {
+  border-color: #27384a;
+  border-radius: 6px;
+  background: #0c1520;
+  box-shadow: none;
+}
+
+:global(.site-root):has(main.page) :global(.navbar-repo-wavefield .machine-slot) {
+  border-color: #3b5062;
+  border-radius: 6px;
+  background: #182734;
+  box-shadow: none;
+  color: #d8e6ee;
+  font-family: inherit;
+}
+
+:global(.site-root):has(main.page) :global(.hazard-rail) {
+  height: 2px;
+  background: #27384a;
+}
+
+:global(.site-root):has(main.page) :global(.hazard-rail-progress) {
+  background: #69d9d3;
+}
+
+.page {
+  --primary: 218 40% 7%;
+  --secondary: 210 38% 96%;
+  --secondary-foreground: 213 19% 73%;
+  --cta: 178 63% 65%;
+  --cta-text: var(--cta);
+  --theme-trim: #33475b;
+  --theme-inset-background: #0c1520;
+  color: hsl(var(--secondary));
+  color-scheme: dark;
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  gap: 1.125rem;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  border: 1px solid #27384a;
+  border-radius: 12px;
+  background: #101923;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.24);
+}
+
+.header {
+  gap: 1.5rem;
+  background: linear-gradient(115deg, #162837, #101923 75%);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.65rem, 1.15rem + 2.05vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.headingIcon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #33545f;
+  border-radius: 8px;
+  background: #12282e;
+  color: hsl(var(--cta));
+}
+
+.jobTitles {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2a3c4c;
+}
+
+.badge {
+  display: inline-flex;
+  min-height: 32px;
+  max-width: 100%;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #3b5062;
+  border-radius: 6px;
+  background: #182734;
+  color: #d8e6ee;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: hsl(var(--secondary));
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.sectionHeading svg {
+  flex-shrink: 0;
+  color: hsl(var(--cta));
+}
+
+.roleCard {
+  border-inline-start: 3px solid #619adc;
+  background: #121e2c;
+}
+
+.roleCard .sectionHeading svg {
+  color: #90bdec;
+}
+
+.registration {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px solid #33475b;
+  border-radius: 8px;
+  background: #0f1721;
+}
+
+.registration legend {
+  padding-inline: 0.35rem;
+}
+
+.privacyLink {
+  width: fit-content;
+  color: hsl(var(--cta));
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page .card :global(.site-input.workshop-input) {
+  border: 1px solid #3b4e62;
+  border-radius: 8px;
+  background: #090f17;
+  box-shadow: none;
+}
+
+.page .card :global(.site-input.workshop-input)[aria-invalid="true"]:not(:focus) {
+  border-color: hsl(var(--danger) / 0.65);
+}
+
+.page .card :global(.site-input.workshop-input):focus {
+  border-color: hsl(var(--cta));
+}
+
+.page .card :global(.appointment-check),
+.page .card :global(.switch-tab) {
+  border-color: #35485a;
+  border-radius: 8px;
+  background: #0d1620;
+  box-shadow: none;
+}
+
+.page .card :global(.appointment-check):hover,
+.page .card :global(.switch-tab):hover,
+.page .card :global(.switch-tab-active) {
+  border-color: hsl(var(--cta) / 0.7);
+  background: #13272e;
+}
+
+.page .submit {
+  padding-inline: 1rem;
+  border: 1px solid hsl(var(--cta));
+  border-radius: 6px;
+  background: hsl(var(--cta));
+  box-shadow: none;
+  color: #08191b;
+  font-weight: 700;
+}
+
+.page .submit:hover {
+  background: #a4f0e9;
+}

@@ -3,12 +3,18 @@
 import { useEffect } from "react"
 import { computeFingerprint } from "./computeFingerprint"
 import { useDeviceIdStore } from "@/store/useDeviceIdStore"
+import { JOB_QUESTION_PATHS } from "@/consts/JOB_QUESTION_PATHS"
+import { stripLocalePrefix } from "@/locales/helpers"
 import { trackVisitAction } from "./actions/trackVisitAction"
 
 const UTM_PARAM_NAMES = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
 
 export function UTMTracker() {
   useEffect(() => {
+    // Questionnaire URLs grant access to the form and must stay out of visit analytics.
+    const pathname = stripLocalePrefix(window.location.pathname)
+    if (JOB_QUESTION_PATHS.some(path => pathname.startsWith(`${path}/`))) return
+
     const { deviceId, setDeviceId } = useDeviceIdStore.getState()
     const params = Object.fromEntries(new URLSearchParams(window.location.search).entries())
     const currentUrl = `${window.location.pathname}${window.location.search}`

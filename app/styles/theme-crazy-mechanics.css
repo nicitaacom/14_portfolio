@@ -110,3 +110,9 @@
   border-width: 3px;
 }
 
+
+:root[data-theme="crazy-mechanics"] .questionnaire-feedback::before {
+  border: 1px solid hsl(var(--warning) / 0.6);
+  border-radius: 1px;
+  background: repeating-linear-gradient(135deg, hsl(var(--warning)) 0 2px, hsl(var(--primary)) 2px 4px);
+}

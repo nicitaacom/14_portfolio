@@ -1,0 +1,11 @@
+.dropZone {
+  border: 1px dashed #557789;
+  border-radius: 8px;
+  background: #0d1924;
+}
+
+.dropZone:hover,
+.dropZone[data-dragging="true"] {
+  border-color: hsl(var(--cta));
+  background: #10272d;
+}

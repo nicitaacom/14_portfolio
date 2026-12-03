@@ -6,9 +6,10 @@ import { BiSolidDownArrow } from "react-icons/bi"
 import { TbWorld } from "react-icons/tb"
 import { twMerge } from "tailwind-merge"
 
+import { isJobQuestionPath, JOB_QUESTION_LANGUAGE_PARAM } from "@/consts/JOB_QUESTION_PATHS"
 import { languages } from "@/data/languages"
 import { TLocale } from "@/locales/config"
-import { NEXT_LOCALE_COOKIE_NAME, getLocalizedPathname } from "@/locales/helpers"
+import { NEXT_LOCALE_COOKIE_NAME, getLocalizedPathname, stripLocalePrefix } from "@/locales/helpers"
 import { useCurrentLocale, useScopedI18n } from "@/locales/client"
 import { useCloseOnEsc } from "@/hooks/useCloseOnEsc"
 import { useCloseOnClickOutside } from "@/hooks/useOnClickOutside"
@@ -52,15 +53,21 @@ function useLanguageDropdownHandlers({
   setIsOpen: (open: boolean) => void
 }) {
   const changeLanguage = useCallback((nextLocale: TLocale) => {
-    if (nextLocale === locale) {
+    const nextSearch = new URLSearchParams(searchParams?.toString())
+    const unprefixedPath = stripLocalePrefix(pathname || "/")
+    const isQuestionnaire = isJobQuestionPath(unprefixedPath)
+    if (nextLocale === locale && (!isQuestionnaire || nextSearch.get(JOB_QUESTION_LANGUAGE_PARAM) === nextLocale)) {
       setIsOpen(false)
       return
     }
 
     document.cookie = `${NEXT_LOCALE_COOKIE_NAME}=${nextLocale}; path=/; samesite=lax`
 
-    const nextSearch = searchParams?.toString()
-    const nextUrl = getLocalizedPathname(pathname || "/", nextLocale, nextSearch ? `?${nextSearch}` : "")
+    if (isQuestionnaire) nextSearch.set(JOB_QUESTION_LANGUAGE_PARAM, nextLocale)
+    const search = nextSearch.size ? `?${nextSearch}` : ""
+    const nextUrl = isQuestionnaire
+      ? `${unprefixedPath}${search}`
+      : getLocalizedPathname(pathname || "/", nextLocale, search)
 
     router.replace(nextUrl)
     router.refresh()

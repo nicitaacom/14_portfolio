@@ -1100,3 +1100,15 @@ body.modal-open .halloween-scene-pumpkin,
     display: none;
   }
 }
+
+:root[data-theme="halloween"] .questionnaire-feedback::before {
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 25% 50%);
+}
+
+:root[data-theme="halloween"] .questionnaire-feedback-summary {
+  border-start-end-radius: 1px;
+  border-end-start-radius: 1px;
+}

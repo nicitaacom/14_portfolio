@@ -8,18 +8,23 @@ import type { Metadata } from "next"
 import Script from "next/script"
 
 import { SeasonalThemeLifecycle } from "@/components/SeasonalThemeLifecycle"
+import { JOB_QUESTION_PATHS } from "@/consts/JOB_QUESTION_PATHS"
+import { localeLoaders } from "@/locales/config"
+import { resolveRequestLocale } from "@/locales/server"
 import { resolveSeasonalTheme } from "@/utils/resolveSeasonalTheme"
 
-export const metadata: Metadata = {
-  title: "nicitaacom | Portfolio",
-  description:
-    "Portfolio of Nikita - Teamlead WEB developer. 8 years of experience - Get results or you don't pay - Russian / Ukrainian / English / German / Polish",
-  icons: {
-    icon: "/favicon.png",
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await resolveRequestLocale()
+  const { interfaceText } = (await localeLoaders[locale]()).default
+  return {
+    title: interfaceText.portfolioTitle,
+    description: interfaceText.portfolioDescription,
+    icons: { icon: "/favicon.png" },
+  }
 }
 
 const seasonalThemesByMonth = Array.from({ length: 12 }, (_, monthIndex) => resolveSeasonalTheme(monthIndex + 1))
+const privatePathSegments = [...JOB_QUESTION_PATHS.map(path => path.slice(1)), "admin-dashboard"]
 
 const seasonalThemeInitScript = `
   (() => {
@@ -30,9 +35,10 @@ const seasonalThemeInitScript = `
   })();
 `
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await resolveRequestLocale()
   return (
-    <html lang="en" data-theme="default" suppressHydrationWarning>
+    <html lang={locale === "ua" ? "uk" : locale} data-theme="default" suppressHydrationWarning>
       <head>
         <Script id="seasonal-theme" strategy="beforeInteractive">
           {seasonalThemeInitScript}
@@ -43,7 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              (function(w,d,s,l,i){
+              var parts=w.location.pathname.split('/');
+              if(${JSON.stringify(privatePathSegments)}.some(function(part){return parts.includes(part);}))return;
+              w[l]=w[l]||[];w[l].push({'gtm.start':
               new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
