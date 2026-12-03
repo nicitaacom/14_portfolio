@@ -1,3 +1,4 @@
+import { useScopedI18n } from "@/locales/client"
 import Image from "next/image"
 import { memo, useCallback } from "react"
 import { FiExternalLink } from "react-icons/fi"
@@ -19,6 +20,7 @@ export const CollaborationIcon = memo(function CollaborationIcon({
   index,
   onSelect,
 }: CollaborationIconProps) {
+  const t = useScopedI18n("interfaceText")
   const handleClick = useCallback(() => onSelect(index), [index, onSelect])
 
   return (
@@ -44,7 +46,7 @@ export const CollaborationIcon = memo(function CollaborationIcon({
         href={collaboratorUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${name} on GitHub`}
+        aria-label={t("onGitHub", { name })}
         className="ml-auto shrink-0 text-secondary-foreground/45 transition-colors duration-200 hover:text-cta">
         <FiExternalLink size={12} aria-hidden="true" />
       </a>

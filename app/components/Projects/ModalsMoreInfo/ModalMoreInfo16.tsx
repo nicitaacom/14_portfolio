@@ -15,7 +15,7 @@ export default function ModalMoreInfo16() {
       siteUrl="https://16-gericht-restaurant.vercel.app"
       taskLabel={t("project16Task")}
       stack={project.stack}
-      deadline="1 month"
+      deadline={t("oneMonth")}
       collaborators={[
         {
           name: "Kilomebit17",

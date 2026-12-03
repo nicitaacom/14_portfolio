@@ -15,7 +15,7 @@ export default function ModalMoreInfo15() {
       siteUrl="https://15-hoo-bank.vercel.app/"
       taskLabel={t("project15Task")}
       stack={project.stack}
-      deadline="2 weeks"
+      deadline={t("twoWeeks")}
       collaborators={[{ description: t("wholeSite") }]}
     />
   )

@@ -1,19 +1,25 @@
 "use client"
+
+import { useScopedI18n } from "@/locales/client"
 import { ModalMoreInfo } from "@/components/Modals/ModalMoreInfo"
 import { trackedProjectsMap } from "@/data/repos"
 
 export default function ModalMoreInfo29() {
   const project = trackedProjectsMap["project-29-ai-companion"]
 
+  const nameT = useScopedI18n("navbarProjects")
+
+  const t = useScopedI18n("projectModal")
+
   return (
     <ModalMoreInfo
       modalQuery="29MoreInfo"
-      label="AI companion"
+      label={nameT("p29")}
       siteUrl="https://29-ai-companion.vercel.app/"
-      taskLabel="Develop a skill of creating SaaS and get experience with shadcn and cypress"
+      taskLabel={t("project29Task")}
       stack={project.stack}
-      deadline="2 weeks"
-      collaborators={[{ description: "Whole site" }]}
+      deadline={t("twoWeeks")}
+      collaborators={[{ description: t("wholeSite") }]}
     />
   )
 }

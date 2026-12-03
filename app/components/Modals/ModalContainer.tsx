@@ -11,6 +11,7 @@ import { HalloweenFrameOrnaments } from "@/components/Halloween/HalloweenFrameOr
 import { NewYearModalChimney } from "@/components/NewYear/NewYearModalChimney"
 import { NewYearModalIce } from "@/components/NewYear/NewYearModalIce"
 import { NewYearModalPullClose } from "@/components/NewYear/NewYearModalPullClose"
+import { useScopedI18n } from "@/locales/client"
 import { useSiteTheme } from "@/hooks/useSiteTheme"
 import { useCloseOnEsc } from "@/hooks/useCloseOnEsc"
 
@@ -36,6 +37,7 @@ export function ModalContainer({
   titleHref,
 }: ModalContainerProps) {
   const [showModal, setShowModal] = useState(isOpen)
+  const t = useScopedI18n("interfaceText")
   const theme = useSiteTheme()
   const showNewYearCloseBell = theme === "new-year"
   const showNewYearChimney = showNewYearCloseBell && className?.includes("project-more-info-modal")
@@ -142,11 +144,11 @@ export function ModalContainer({
                   </div>
                 ))}
               {showNewYearCloseBell ? (
-                <NewYearModalPullClose ariaLabel="Close modal" onClose={closeModal} />
+                <NewYearModalPullClose ariaLabel={t("closeModal")} onClose={closeModal} />
               ) : (
                 <button
                   type="button"
-                  aria-label="Close modal"
+                  aria-label={t("closeModal")}
                   className="site-modal-close plaque absolute right-[10px] top-[10px] z-30 flex h-9 w-9 items-center justify-center !p-0 text-secondary-foreground/70 hover:text-secondary"
                   style={{ top: 10, right: 10, left: "auto", bottom: "auto" }}
                   onClick={closeModal}>

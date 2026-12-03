@@ -2,6 +2,7 @@
 
 import { ModalMoreInfo } from "@/components/Modals/ModalMoreInfo"
 import { trackedProjectsMap } from "@/data/repos"
+import { useProjectAchievements } from "@/hooks/useProjectAchievements"
 import { useScopedI18n } from "@/locales/client"
 import { project23Achievements } from "@/data/project23Achievements"
 
@@ -10,6 +11,8 @@ export default function ModalMoreInfo23() {
 
   const t = useScopedI18n("projectModal")
 
+  const achievements = useProjectAchievements(project23Achievements)
+
   return (
     <ModalMoreInfo
       modalQuery="23MoreInfo"
@@ -17,8 +20,8 @@ export default function ModalMoreInfo23() {
       siteUrl="https://github.com/nicitaacom/23_store"
       taskLabel={t("project23Task")}
       stack={project.stack}
-      deadline="1 month"
-      collaborators={[{ description: project23Achievements }]}
+      deadline={t("oneMonth")}
+      collaborators={[{ description: achievements }]}
     />
   )
 }

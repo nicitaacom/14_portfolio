@@ -1,3 +1,4 @@
+import { useScopedI18n } from "@/locales/client"
 import { AiFillGithub } from "react-icons/ai"
 import type { TTrackedProjectGroup } from "@/interfaces/TTrackedProject"
 import { TrackedProjectLink } from "./TrackedProjectLink"
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function GithubUrlIcon({ githubUrl, projectGroup, projectName, projectSlug }: Props) {
+  const t = useScopedI18n("interfaceText")
   return (
     <TrackedProjectLink
       className="plaque hidden h-[30px] w-[30px] cursor-pointer items-center justify-center desktop:flex"
@@ -18,7 +20,7 @@ export function GithubUrlIcon({ githubUrl, projectGroup, projectName, projectSlu
       projectGroup={projectGroup}
       projectName={projectName}
       projectSlug={projectSlug}
-      title={`GitHub: ${projectName}`}>
+      title={t("projectOnPlatform", { project: projectName, platform: "GitHub" })}>
       <AiFillGithub aria-hidden="true" size={17} />
     </TrackedProjectLink>
   )

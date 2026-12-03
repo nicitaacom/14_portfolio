@@ -2,6 +2,7 @@
 
 import { ModalMoreInfo } from "@/components/Modals/ModalMoreInfo"
 import { trackedProjectsMap } from "@/data/repos"
+import { useProjectAchievements } from "@/hooks/useProjectAchievements"
 import { useScopedI18n } from "@/locales/client"
 import { project22Achievements } from "@/data/project22Achievements"
 
@@ -10,6 +11,8 @@ export default function ModalMoreInfo22() {
 
   const t = useScopedI18n("projectModal")
 
+  const achievements = useProjectAchievements(project22Achievements)
+
   return (
     <ModalMoreInfo
       modalQuery="22MoreInfo"
@@ -17,9 +20,9 @@ export default function ModalMoreInfo22() {
       siteUrl="https://22-aer-nicitaa.vercel.app/"
       taskLabel={t("project22Task")}
       stack={project.stack}
-      deadline="1 month"
+      deadline={t("oneMonth")}
       collaborators={[
-        { description: project22Achievements },
+        { description: achievements },
         {
           name: "ottakist",
           imgSrc: "/collaborations/22_aer/ottakist.png",

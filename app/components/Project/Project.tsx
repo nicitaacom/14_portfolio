@@ -46,6 +46,7 @@ export function Project({
   projectGroup,
 }: ProjectProps) {
   const t = useScopedI18n("common")
+  const interfaceT = useScopedI18n("interfaceText")
   const previewClassName = "machine-bezel border-0 group relative block h-full w-full overflow-hidden"
 
   return (
@@ -97,7 +98,7 @@ export function Project({
                 src={youTubeEmbedPreview}
                 loading="lazy"
                 tabIndex={-1}
-                title={`${projectName} preview`}
+                title={interfaceT("preview", { project: projectName })}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen></iframe>
               <div className="pointer-events-none absolute inset-0 bg-primary/0 transition-colors duration-300 group-hover:bg-primary/5" />
@@ -111,7 +112,7 @@ export function Project({
                 src={siteUrl}
                 loading="lazy"
                 tabIndex={-1}
-                title={`${projectName} preview`}
+                title={interfaceT("preview", { project: projectName })}
               />
               <div className="pointer-events-none absolute inset-0 bg-primary/0 transition-colors duration-300 group-hover:bg-primary/5" />
             </div>

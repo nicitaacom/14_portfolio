@@ -16,7 +16,7 @@ export default function ModalMoreInfo24() {
       siteUrl="https://24-dashboard-mui.vercel.app"
       taskLabel={t("project24Task")}
       stack={project.stack}
-      deadline="2 weeks"
+      deadline={t("twoWeeks")}
       collaborators={[{ description: t("project24Collaboration") }]}
     />
   )

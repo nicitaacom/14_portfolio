@@ -1,20 +1,25 @@
 "use client"
 
+import { useScopedI18n } from "@/locales/client"
+
 import { trackedProjectsMap } from "@/data/repos"
 import { ModalMoreInfo } from "@/components/Modals/ModalMoreInfo"
 
 export default function ModalMoreInfo28() {
   const project = trackedProjectsMap["project-28-notion-clone"]
 
+  const nameT = useScopedI18n("navbarProjects")
+  const t = useScopedI18n("projectModal")
+
   return (
     <ModalMoreInfo
       modalQuery="28MoreInfo"
-      label="28_HooBank"
+      label={nameT("p28")}
       siteUrl="https://github.com/nicitaacom/28_notion-clone"
-      taskLabel="Develop skill to change something on click"
+      taskLabel={t("project28Task")}
       stack={project.stack}
-      deadline="No deadline"
-      collaborators={[{ description: "Whole site" }]}
+      deadline={t("noDeadline")}
+      collaborators={[{ description: t("wholeSite") }]}
     />
   )
 }
