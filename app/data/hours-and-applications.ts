@@ -1,18 +1,18 @@
-// 2026-10-01 until 2026-10-31
+// 2026-11-01 until 2026-11-30
 
 // if you see an email from waka time - update it and rest of skills
 // ⚠️ Note that email might be delayed for ca. 6 days
 export const hours = {
-  htmlcss: 7920,
+  htmlcss: 8190,
   vite: 1163,
-  next: 6351,
-  typescript: 7420,
+  next: 6621,
+  typescript: 7690,
   other: {
-    supabase: 410,
-    zustand: 365,
-    photoshop: 184,
+    supabase: 412,
+    zustand: 366,
+    photoshop: 185,
     figma: 154,
-    devops: 181,
+    devops: 182,
   },
 }
 
