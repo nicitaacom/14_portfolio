@@ -28,6 +28,9 @@ declare global {
 
       // SMMA tab sent emails - outreach-tool's own URL, e.g. https://www.outreach-tool.com
       OUTREACH_TOOL_URL: string
+
+      // GET /api/stats/outreach - the bearer token he generates himself (openssl rand -hex 32). Unset = the route answers 401
+      OUTREACH_STATS_API_TOKEN?: string
     }
   }
 }

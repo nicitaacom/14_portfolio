@@ -54,11 +54,17 @@ export function getSMMAGoogleOAuthClient() {
 export async function getSMMATotalCalls(user: User): Promise<SMMATotalCalls> {
   if (!isSMMAWorkbookOwner(user)) return { status: "restricted" }
 
+  return getAdminTotalCalls(user.id)
+}
+
+// the dials of 1 admin by id, no session - GET /api/stats/outreach reads it with its bearer token, getSMMATotalCalls
+// above adds the workbook owner check for the dashboard
+export async function getAdminTotalCalls(adminId: string): Promise<SMMATotalCalls> {
   const client = getSMMAGoogleOAuthClient()
   if (!client.clientId || !client.clientSecret) return { status: "unconfigured" }
 
   try {
-    const getSMMAGoogleTokenResp = await getSMMAGoogleToken(user.id)
+    const getSMMAGoogleTokenResp = await getSMMAGoogleToken(adminId)
     if (!getSMMAGoogleTokenResp) return { status: "connect" }
 
     return await getGoogleTotalDials({ ...client, refreshToken: getSMMAGoogleTokenResp })
