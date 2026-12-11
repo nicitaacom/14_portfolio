@@ -828,7 +828,6 @@ export default {
     sentEmails: "Wysłane e-maile (outreach-tool)",
     sentEmailsThisMonth: "Wysłane w tym miesiącu",
     sentEmailsTotal: "Wysłane łącznie",
-    sentEmailsSetupRequired: "Wymagana konfiguracja outreach-tool",
     sentEmailsUnavailable: "Statystyki outreach-tool niedostępne",
     outreachToolConnect: "Połącz outreach-tool",
     outreachToolConnectHint: "Połącz outreach-tool, aby zobaczyć wysłane e-maile.",

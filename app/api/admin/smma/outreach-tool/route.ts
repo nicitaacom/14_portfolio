@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
 import { getPublicOrigin } from "@/authCallbackRoute"
 import { parseAdminUserIdArr } from "@/libs/adminAuth"
-import { OUTREACH_TOOL_CONNECT_PATH, setOutreachToolToken } from "@/libs/outreachToolSentEmails"
+import { OUTREACH_TOOL_CONNECT_URL, setOutreachToolToken } from "@/libs/outreachToolSentEmails"
 import supabaseServer from "@/libs/supabaseServer"
 import { DEFAULT_LOCALE } from "@/locales/config"
 import { isLocale, localizePath, NEXT_LOCALE_COOKIE_NAME } from "@/locales/helpers"
@@ -36,10 +36,9 @@ export async function POST(request: NextRequest) {
 
   const getAdminResp = await getAdmin()
   if (!getAdminResp) return new NextResponse(null, { status: 403 })
-  if (!process.env.OUTREACH_TOOL_URL) return returnToSMMA(request, origin, "connection")
 
   const state = randomBytes(16).toString("hex")
-  const url = new URL(OUTREACH_TOOL_CONNECT_PATH, process.env.OUTREACH_TOOL_URL)
+  const url = new URL(OUTREACH_TOOL_CONNECT_URL)
   url.searchParams.set("redirect_uri", new URL(CALLBACK_PATH, origin).href)
   url.searchParams.set("state", state)
   const response = NextResponse.redirect(url, { status: 303, headers: { "Cache-Control": "no-store" } })

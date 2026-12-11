@@ -21,7 +21,6 @@ const sentEmailsMessage = {
   connect: "outreachToolConnectHint",
   login: "outreachToolLogin",
   unavailable: "sentEmailsUnavailable",
-  unconfigured: "sentEmailsSetupRequired",
 } as const
 
 // month_sent + sent from outreach-tool statsJSON (user redis) - the same look as the "Overall totals and rates" section

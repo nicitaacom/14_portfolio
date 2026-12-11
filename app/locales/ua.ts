@@ -829,7 +829,6 @@ export default {
     sentEmails: "Надіслані листи (outreach-tool)",
     sentEmailsThisMonth: "Надіслано цього місяця",
     sentEmailsTotal: "Надіслано всього",
-    sentEmailsSetupRequired: "Потрібне налаштування outreach-tool",
     sentEmailsUnavailable: "Статистика outreach-tool недоступна",
     outreachToolConnect: "Підключити outreach-tool",
     outreachToolConnectHint: "Підключіть outreach-tool, щоб бачити надіслані листи.",

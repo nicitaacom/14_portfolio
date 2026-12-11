@@ -36,7 +36,7 @@ each /admin-dashboard open -> getOutreachToolSentEmails(adminId) -> POST <OUTREA
 ```
 
 - The token opens the sent counts only. The eprt never leaves outreach-tool: auth-outreach-tool `/api/sendGmail` sends Gmail for whoever holds an eprt + ept.
-- Env: `OUTREACH_TOOL_URL` here only - outreach-tool holds no portfolio name, it sends the tab back to `redirect_uri`.
+- `OUTREACH_TOOL_URL` is a const in `app/libs/outreachToolSentEmails.ts`, never an env - outreach-tool holds no portfolio name, it sends the tab back to `redirect_uri`.
 
 ## How it works
 

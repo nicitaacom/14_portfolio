@@ -830,7 +830,6 @@ export default {
     sentEmails: "Отправленные письма (outreach-tool)",
     sentEmailsThisMonth: "Отправлено в этом месяце",
     sentEmailsTotal: "Отправлено всего",
-    sentEmailsSetupRequired: "Требуется настройка outreach-tool",
     sentEmailsUnavailable: "Статистика outreach-tool недоступна",
     outreachToolConnect: "Подключить outreach-tool",
     outreachToolConnectHint: "Подключите outreach-tool, чтобы видеть отправленные письма.",
