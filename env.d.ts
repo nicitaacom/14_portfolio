@@ -19,18 +19,14 @@ declare global {
 
       ADMIN_USER_ID_ARR: string
       ADMIN_PASSWORD: string
-      JOB_QUESTIONS_ENCRYPTION_KEY?: string
-      // Optional, for links signed before the app started deriving its signing key.
-      JOB_QUESTIONS_SIGNING_SECRET?: string
 
       GOOGLE_DIALS_CLIENT_ID: string
       GOOGLE_DIALS_CLIENT_SECRET: string
 
-      // SMMA tab sent emails - outreach-tool's own URL, e.g. https://www.outreach-tool.com
-      OUTREACH_TOOL_URL: string
+      JOB_QUESTIONS_ENCRYPTION_KEY: string
 
       // GET /api/stats/outreach - the bearer token he generates himself (openssl rand -hex 32). Unset = the route answers 401
-      OUTREACH_STATS_API_TOKEN?: string
+      OUTREACH_STATS_API_TOKEN: string
     }
   }
 }
