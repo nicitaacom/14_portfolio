@@ -49,6 +49,8 @@ const sections = [
 ] as const
 
 type Section = typeof sections[number]["id"]
+// their own charts are the top of the tab
+const sectionsWithoutHeader: readonly Section[] = ["job-search", "smma"]
 const STORAGE_KEY = "admin-dashboard-active-tab"
 const oldSections: Record<string, Section> = { utm: "traffic", projectClick: "project-links", jobSearch: "job-search" }
 const acceptedButtonSounds = [1, 3, 4, 5, 6, 7, 8, 9]
@@ -243,7 +245,7 @@ export function AdminDashboardClient({ bookings, cronSchedules, userId, bookings
         </div>
       </header>
       <main className="mx-auto flex min-h-0 w-full max-w-[1580px] flex-1 flex-col overflow-hidden px-xs py-xs tablet:px-sm laptop:px-sm laptop:py-xs" id="admin-content" tabIndex={-1}>
-        {activeSection !== "job-search" && <div className="relative mb-sm flex min-h-[72px] shrink-0 items-center justify-between overflow-hidden"><div className="relative z-10"><p className={adminUi.eyebrow}><span className="mr-sm text-[var(--3d-dot-c-e4e8eb)]">{String(currentIndex + 1).padStart(2, "0")}</span>{t(currentIndex < 4 ? "analytics" : "operations")}</p><h1 className="my-xs !font-primary text-[25px] font-medium leading-tight tracking-[-1.2px] text-[var(--3d-dot-c-eff2f4)] tablet:text-[33px]">{t(current.title)}</h1><p className={`${adminUi.muted} max-w-[310px] text-[11px] tablet:max-w-none tablet:text-[12px]`}>{t(current.description)}</p></div><div className="absolute right-[-8px] top-[-4px] h-20 w-20 opacity-30 [mask-image:linear-gradient(90deg,transparent,black)] tablet:h-24 tablet:w-24 tablet:opacity-50"><DotRelief /></div></div>}
+        {!sectionsWithoutHeader.includes(activeSection) && <div className="relative mb-sm flex min-h-[72px] shrink-0 items-center justify-between overflow-hidden"><div className="relative z-10"><p className={adminUi.eyebrow}><span className="mr-sm text-[var(--3d-dot-c-e4e8eb)]">{String(currentIndex + 1).padStart(2, "0")}</span>{t(currentIndex < 4 ? "analytics" : "operations")}</p><h1 className="my-xs !font-primary text-[25px] font-medium leading-tight tracking-[-1.2px] text-[var(--3d-dot-c-eff2f4)] tablet:text-[33px]">{t(current.title)}</h1><p className={`${adminUi.muted} max-w-[310px] text-[11px] tablet:max-w-none tablet:text-[12px]`}>{t(current.description)}</p></div><div className="absolute right-[-8px] top-[-4px] h-20 w-20 opacity-30 [mask-image:linear-gradient(90deg,transparent,black)] tablet:h-24 tablet:w-24 tablet:opacity-50"><DotRelief /></div></div>}
         <div className="relative isolate min-h-0 flex-1 overflow-hidden rounded-lg" role="tabpanel" id={`admin-panel-${activeSection}`} aria-labelledby={`admin-tab-${activeSection}`} tabIndex={0}>
           <div ref={gate} className="pointer-events-none invisible absolute inset-0 z-30 origin-top scale-y-0 overflow-hidden border-y border-[var(--3d-dot-c-a9b7c0)] bg-[linear-gradient(90deg,var(--3d-dot-c-101416),var(--3d-dot-c-3b464d-48),var(--3d-dot-c-111518))] shadow-[0_0_30px_var(--3d-dot-c-dbe8f02b),inset_0_1px_0_var(--3d-dot-c-ffffff3b),inset_0_-10px_20px_var(--3d-dot-c-050709a8)]" aria-hidden="true"><DotReliefBackground scale={0.62} /><div ref={gateSeam} className="absolute left-0 top-1/2 h-px w-full bg-[var(--3d-dot-c-e8f6ff)] shadow-[0_0_4px_var(--3d-dot-c-ffffff),0_0_18px_var(--3d-dot-c-b8eaff)]" /></div>
           {/* Keep the brightness entrance; settle at no filter so native scrolling stays smooth. */}

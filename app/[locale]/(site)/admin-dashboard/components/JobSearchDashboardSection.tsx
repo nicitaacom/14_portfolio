@@ -1,57 +1,20 @@
 "use client"
 
 import { memo } from "react"
-import type { IconType } from "react-icons"
 import { FiActivity, FiBriefcase, FiCalendar, FiClock, FiFileText, FiPercent } from "react-icons/fi"
 import { useCurrentLocale, useScopedI18n } from "@/locales/client"
 import { jobSearchStats, jobSearchStatsError } from "../data/jobSearchStats"
 import { adminUi } from "./AdminUI"
-import { JobSearchTrendChart } from "./JobSearchTrendChart"
-import styles from "./JobSearchDashboardSection.module.css"
+import { StatTrendChart } from "./StatTrendChart"
+import { StatCardHeader, StatChange, StatHeading, StatSummary, StatValue } from "./StatsUI"
+import styles from "./StatsDashboard.module.css"
 
 const AVATAR_DOC_URL = "https://docs.google.com/document/d/1KnNw5OJ6iL7-ZSGpE74MYBMUUARHin3KnETWWKDuywc/edit?tab=t.0"
 
 const trendMetrics = [
-  { tone: "applications", label: "jobSearchApplications", icon: FiFileText, total: "totalApplications", added: "applicationsAdded" },
-  { tone: "interviews", label: "interviews", icon: FiCalendar, total: "totalInterviews", added: "interviewsAdded" },
+  { tone: "lime", label: "jobSearchApplications", icon: FiFileText, total: "totalApplications", added: "applicationsAdded" },
+  { tone: "cyan", label: "interviews", icon: FiCalendar, total: "totalInterviews", added: "interviewsAdded" },
 ] as const
-
-function MonthlyDelta({ value, label, format }: { value: number | null; label: string; format: (value: number) => string }) {
-  if (value === null) return null
-
-  return (
-    <span className={styles.delta} data-zero={value === 0} title={label}>
-      <span className="sr-only"> {label} </span>{format(value)}
-    </span>
-  )
-}
-
-function HistoryHeading({ label, icon: Icon, tone }: {
-  label: string
-  icon: IconType
-  tone?: "applications" | "interviews" | "offers"
-}) {
-  return (
-    <th scope="col" data-tone={tone}>
-      <span className={styles.historyHeading}><Icon aria-hidden="true" />{label}</span>
-    </th>
-  )
-}
-
-function HistoryChange({ value, format, label }: {
-  value: number | null
-  format: (value: number) => string
-  label?: string
-}) {
-  if (value === null) return null
-
-  return (
-    <sup className={styles.historyChange} data-positive={value > 0} data-negative={value < 0} title={label}>
-      {label && <span className="sr-only"> {label} </span>}
-      {format(value)}
-    </sup>
-  )
-}
 
 export const JobSearchDashboardSection = memo(function JobSearchDashboardSection() {
   const t = useScopedI18n("adminConsole")
@@ -83,19 +46,12 @@ export const JobSearchDashboardSection = memo(function JobSearchDashboardSection
 
       {latest && !jobSearchStatsError && (
         <div className={styles.charts}>
-          {trendMetrics.map(({ tone, label, icon: Icon, total, added }) => (
+          {trendMetrics.map(({ tone, label, icon, total, added }) => (
             <section className={styles.chartCard} data-tone={tone} key={tone}>
-              <header className={styles.chartHeader}>
-                <span className={styles.metricIcon}><Icon aria-hidden="true" /></span>
-                <div>
-                  <h2>{t(label)}</h2>
-                  <p className={styles.metricValue}>
-                    <span>{formatCount(latest[total])}</span>
-                    <MonthlyDelta value={latest[added]} label={monthlyChange} format={signed.format} />
-                  </p>
-                </div>
-              </header>
-              <JobSearchTrendChart
+              <StatCardHeader icon={icon} label={t(label)}>
+                <StatValue value={formatCount(latest[total])} change={{ value: latest[added], label: monthlyChange, format: signed.format }} />
+              </StatCardHeader>
+              <StatTrendChart
                 label={t(label)}
                 formatMonth={monthLabel}
                 formatNumber={number.format}
@@ -109,11 +65,7 @@ export const JobSearchDashboardSection = memo(function JobSearchDashboardSection
       )}
 
       {latest && !jobSearchStatsError && (
-        <dl className={styles.summary}>
-          {summary.map(({ label, value }) => (
-            <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
+        <StatSummary items={summary.map(({ label, value }) => ({ label: t(label), value }))} />
       )}
 
       <section className={styles.history}>
@@ -135,13 +87,13 @@ export const JobSearchDashboardSection = memo(function JobSearchDashboardSection
               <table className={styles.historyTable}>
                 <thead>
                   <tr>
-                    <HistoryHeading label={t("month")} icon={FiClock} />
-                    <HistoryHeading label={t("cumulativeApplications")} icon={FiFileText} tone="applications" />
-                    <HistoryHeading label={t("runningApplicationsAverage")} icon={FiActivity} tone="applications" />
-                    <HistoryHeading label={t("monthlyInterviews")} icon={FiCalendar} tone="interviews" />
-                    <HistoryHeading label={t("conversionRate")} icon={FiPercent} />
-                    <HistoryHeading label={t("cumulativeInterviews")} icon={FiCalendar} tone="interviews" />
-                    {hasJobOffers && <HistoryHeading label={t("cumulativeJobOffers")} icon={FiBriefcase} tone="offers" />}
+                    <StatHeading label={t("month")} icon={FiClock} />
+                    <StatHeading label={t("cumulativeApplications")} icon={FiFileText} tone="lime" />
+                    <StatHeading label={t("runningApplicationsAverage")} icon={FiActivity} tone="lime" />
+                    <StatHeading label={t("monthlyInterviews")} icon={FiCalendar} tone="cyan" />
+                    <StatHeading label={t("conversionRate")} icon={FiPercent} />
+                    <StatHeading label={t("cumulativeInterviews")} icon={FiCalendar} tone="cyan" />
+                    {hasJobOffers && <StatHeading label={t("cumulativeJobOffers")} icon={FiBriefcase} tone="purple" />}
                   </tr>
                 </thead>
                 <tbody>
@@ -152,23 +104,23 @@ export const JobSearchDashboardSection = memo(function JobSearchDashboardSection
                     return (
                       <tr key={month.month}>
                         <th scope="row">{monthLabel(month.month)}{month.applicationsAdded === null && <small> · {t("baseline")}</small>}</th>
-                        <td className={styles.historyValue} data-tone="applications">
+                        <td className={styles.historyValue} data-tone="lime">
                           {formatCount(month.totalApplications)}
-                          <HistoryChange value={month.applicationsAdded} format={signed.format} label={t("monthlyApplications")} />
+                          <StatChange value={month.applicationsAdded} format={signed.format} label={t("monthlyApplications")} />
                         </td>
-                        <td className={styles.historyValue} data-tone="applications">
+                        <td className={styles.historyValue} data-tone="lime">
                           {formatCount(average === null ? null : Math.trunc(average))}
-                          <HistoryChange value={change} format={signed.format} />
+                          <StatChange value={change} format={signed.format} />
                         </td>
-                        <td data-tone="interviews" data-positive={(month.interviewsAdded ?? 0) > 0}>
+                        <td data-tone="cyan" data-positive={(month.interviewsAdded ?? 0) > 0}>
                           {formatDelta(month.interviewsAdded)}
                         </td>
                         <td>{month.conversionRate === null ? "—" : percentage.format(month.conversionRate / 100)}</td>
                         <td>{formatCount(month.totalInterviews)}</td>
                         {hasJobOffers && (
-                          <td className={styles.historyValue} data-tone="offers">
+                          <td className={styles.historyValue} data-tone="purple">
                             {formatCount(month.totalJobOffers)}
-                            <HistoryChange value={month.jobOffersAdded} format={signed.format} label={t("monthlyJobOffers")} />
+                            <StatChange value={month.jobOffersAdded} format={signed.format} label={t("monthlyJobOffers")} />
                           </td>
                         )}
                       </tr>

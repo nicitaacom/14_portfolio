@@ -3,13 +3,13 @@
 import { useId } from "react"
 import { useReducedMotion } from "framer-motion"
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import styles from "./JobSearchDashboardSection.module.css"
+import styles from "./StatsDashboard.module.css"
 
-type JobSearchTrendPoint = { month: string; total: number; added: number | null }
+type StatTrendPoint = { month: string; total: number; added: number | null }
 
-export function JobSearchTrendChart({ label, points, monthlyChange, formatMonth, formatNumber, formatDelta }: {
+export function StatTrendChart({ label, points, monthlyChange, formatMonth, formatNumber, formatDelta }: {
   label: string
-  points: JobSearchTrendPoint[]
+  points: StatTrendPoint[]
   monthlyChange: string
   formatMonth: (month: string) => string
   formatNumber: (value: number) => string
@@ -17,9 +17,11 @@ export function JobSearchTrendChart({ label, points, monthlyChange, formatMonth,
 }) {
   const gradient = useId()
   const reducedMotion = useReducedMotion()
-  const first = points[0]?.total ?? 0
-  const last = points.at(-1)?.total ?? first
-  const padding = Math.max(1, Math.ceil((last - first) * 0.1))
+  // a total only grows, calls per day go both ways - so the lowest and highest point, not the first and last one
+  const totals = points.map(point => point.total)
+  const lowest = totals.length ? Math.min(...totals) : 0
+  const highest = totals.length ? Math.max(...totals) : 0
+  const padding = Math.max(1, Math.ceil((highest - lowest) * 0.1))
   const tick = { fill: "#a6acb4", fontSize: 12 }
 
   return (
@@ -33,7 +35,7 @@ export function JobSearchTrendChart({ label, points, monthlyChange, formatMonth,
         </defs>
         <CartesianGrid vertical={false} stroke="#292d32" strokeDasharray="3 4" />
         <XAxis dataKey="month" tickFormatter={formatMonth} tick={tick} tickLine={false} axisLine={{ stroke: "#292d32" }} minTickGap={18} tickMargin={8} interval="preserveStartEnd" />
-        <YAxis domain={[Math.max(0, first - padding), last + padding]} tickFormatter={formatNumber} tick={tick} tickCount={5} niceTicks="none" allowDecimals={false} tickLine={false} axisLine={false} width="auto" />
+        <YAxis domain={[Math.max(0, lowest - padding), highest + padding]} tickFormatter={formatNumber} tick={tick} tickCount={5} niceTicks="none" allowDecimals={false} tickLine={false} axisLine={false} width="auto" />
         <Tooltip cursor={{ stroke: "#68717a", strokeDasharray: "3 4" }} content={({ active, label: month }) => {
           const point = active && points.find(point => point.month === month)
           if (!point) return null
@@ -42,7 +44,7 @@ export function JobSearchTrendChart({ label, points, monthlyChange, formatMonth,
             <div className={styles.tooltip}>
               <span>{formatMonth(point.month)}</span>
               <strong>{formatNumber(point.total)}</strong>
-              {point.added !== null && <span>{monthlyChange} <b>{formatDelta(point.added)}</b></span>}
+              {point.added !== null && <span>{monthlyChange} <b data-negative={point.added < 0}>{formatDelta(point.added)}</b></span>}
             </div>
           )
         }} />
