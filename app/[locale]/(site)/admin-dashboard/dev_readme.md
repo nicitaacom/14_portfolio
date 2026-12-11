@@ -17,6 +17,8 @@ GOOGLE_DIALS_CLIENT_SECRET=<Supabase Google provider client secret>
 
 SMMA uses the saved Google refresh token and OAuth client credentials to get a Google access token for the Drive request. It reads the saved values from the workbook's `CC` tab, with the linked tab ID and a unique matching worksheet as fallbacks. The report includes the yearly and overall totals, the rates in `B386:B389`, and the monthly tables in `O372:U385` and `O391:U405`. [Google token refresh](https://developers.google.com/identity/protocols/oauth2/web-server#offline)
 
+The tab shares its look with **Job search** (`components/StatsUI.tsx`, `components/StatTrendChart.tsx`, `components/StatsDashboard.module.css`). `buildSMMAMonths` (`data/smmaStats.ts`) turns the monthly table into the charts and the green `+nn` / red `-nn` against the month before. A month in progress gets no change for its calls and appointments, and its calls per day are divided by the days so far.
+
 With Google OAuth in **Testing**, reconnect through SMMA when the Drive grant expires after seven days. The account stays on the test-user list until it is removed. [Google refresh-token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
 ## Sent emails from outreach-tool
