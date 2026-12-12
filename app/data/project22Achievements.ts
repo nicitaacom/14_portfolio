@@ -9,7 +9,7 @@ export const project22Achievements: ProjectAchievementGroups = {
     bagSite: undefined,
   },
   animations: {
-    animatedCharts: "https://22-aer-nicitaa.vercel.app/about",
+    animatedCharts: "https://22-aer.vercel.app/about",
   },
   devops: {
     pipeline: "https://github.com/nicitaacom/22_aer/pull/52",

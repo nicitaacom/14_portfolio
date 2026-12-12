@@ -17,7 +17,7 @@ export default function ModalMoreInfo22() {
     <ModalMoreInfo
       modalQuery="22MoreInfo"
       label="22_aer"
-      siteUrl="https://22-aer-nicitaa.vercel.app/"
+      siteUrl="https://22-aer.vercel.app/"
       taskLabel={t("project22Task")}
       stack={project.stack}
       deadline={t("oneMonth")}
