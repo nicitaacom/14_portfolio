@@ -310,6 +310,9 @@ export default {
     project24Task: "Сделать dashboard на MUI.",
     project24Collaboration: "Весь сайт\n\nФункциональность:\nПродвинутый dark mode\nAuth через Clerk",
     project26Task: "Сделать full-stack сайт для ресторана.",
+    project26ProtectedTime: "🔴 Protected my time -",
+    project26ProtectLink: "Protect and defend",
+    project26ClosedForGood: "Closed project for good",
     projectRizLabel: "Админ-панель Riz",
     projectRizTask: "Добавить UI в admin dashboard для создания, обновления и удаления людей.",
     projectRizCollaboration:

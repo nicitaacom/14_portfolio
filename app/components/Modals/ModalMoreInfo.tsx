@@ -44,6 +44,7 @@ interface ModalInfoProps {
   badge?: string
   notice?: ReactNode
   contributionTitle?: string
+  contributionNote?: ReactNode
 }
 
 function formatAchievement(description: string) {
@@ -188,6 +189,7 @@ export function ModalMoreInfo({
   badge,
   notice,
   contributionTitle,
+  contributionNote,
 }: ModalInfoProps) {
   const searchParams = useSearchParams()
   const isOpen = searchParams.getAll("modal").includes(modalQuery)
@@ -298,6 +300,7 @@ export function ModalMoreInfo({
 
               {selected && (
                 <div className="project-modal-contribution-body p-md text-secondary-foreground/70">
+                  {contributionNote}
                   <DescriptionContent description={selected.description} />
                 </div>
               )}
