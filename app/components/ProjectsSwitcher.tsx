@@ -49,7 +49,6 @@ export function ProjectsSwitcher() {
         </>
       ) : projectTab === "projects" ? (
         <>
-          <Project26 openModal={() => openModalOnCurrentPage("26MoreInfo")} />
           <Project23 openModal={() => openModalOnCurrentPage("23MoreInfo")} />
           <div className="flex flex-col items-center gap-y-sm py-md">
             <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-x-md">
@@ -63,6 +62,7 @@ export function ProjectsSwitcher() {
               {homeT("notMaintainedText")}
             </p>
           </div>
+          <Project26 openModal={() => openModalOnCurrentPage("26MoreInfo")} />
           <Project22 openModal={() => openModalOnCurrentPage("22MoreInfo")} />
           <Project24 openModal={() => openModalOnCurrentPage("24MoreInfo")} />
           <Project16 openModal={() => openModalOnCurrentPage("16MoreInfo")} />
