@@ -1,0 +1,469 @@
+.page {
+  --accent: #9cceff;
+  --secondary: 215deg 100% 98%;
+  --secondary-foreground: 215deg 34% 82%;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 32px;
+  padding: clamp(18px, 4vw, 40px) 24px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 38% 53%, #12316a70, transparent 62%),
+    radial-gradient(#8baeff14 1px, transparent 1px) center / 24px 24px,
+    #070b15;
+}
+
+.header,
+.content {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.content {
+  align-self: center;
+  min-width: 0;
+}
+
+.header,
+.header > a,
+.poster p,
+.form button,
+.daily {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header {
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.header > a {
+  font-size: 19px;
+  letter-spacing: -0.8px;
+  font-weight: 650;
+}
+
+.header > a svg {
+  background: var(--accent);
+  color: #0c1932;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 8px;
+  stroke-width: 2.5;
+}
+
+.page .header :global(.site-picker-trigger),
+.page .header :global(.site-picker-menu),
+.page .header :global(.site-picker-option) {
+  --brass: 210deg 100% 82%;
+  --cta: 210deg 100% 72%;
+  background: #0f1728;
+  border-color: #29374c;
+  box-shadow: none;
+  font:
+    500 14px var(--font-inter),
+    sans-serif;
+}
+
+.page .header :global(.site-picker-trigger) {
+  min-width: 148px;
+}
+
+.page .header :global(.site-picker-menu) {
+  left: auto;
+  right: 0;
+}
+
+.page .header :global(.site-picker-option):hover {
+  background: #253452;
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  background: #101725;
+  box-shadow: 0 36px 80px #0006;
+}
+
+.poster {
+  padding: clamp(32px, 4vw, 52px) clamp(24px, 3.5vw, 44px) 265px;
+  background:
+    url("./winter.svg") bottom center / 100% auto no-repeat,
+    radial-gradient(ellipse at 55% 100%, #57b2ff, #1551c8 36%, transparent 76%),
+    linear-gradient(140deg, #0b1c4d, #123894);
+  position: relative;
+  isolation: isolate;
+}
+
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='236' fill='%23bcddff'%3E%3Cpath d='M18 45h2v2h-2zM152 19h2v2h-2zM40 195h3v3h-3zM145 110h2v2h-2zM89 157h2v2h-2zM96 51h2v2h-2zM170 210h2v2h-2zM36 97h2v2h-2zM212 135h3v3h-3zM199 63h2v2h-2zM123 226h2v2h-2z'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mask-image: linear-gradient(black, #0007 55%, transparent);
+  z-index: -1;
+}
+
+.page .poster h1,
+.page .form h2 {
+  font-family: inherit;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  color: #fff;
+}
+
+.page .poster h1 {
+  font-size: clamp(48px, 6.1vw, 68px);
+  margin-bottom: 28px;
+}
+
+.poster h1 span {
+  display: block;
+  color: #acd9ff;
+}
+
+.poster p {
+  width: fit-content;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #f1f8ff;
+  padding: 8px 12px;
+}
+
+.poster p svg {
+  flex: none;
+  color: #b4e0ff;
+  font-size: 17px;
+}
+
+.fast {
+  border-radius: 8px;
+  border: 1px solid #87c6ff73;
+  background: #0e245b99;
+}
+
+.fast svg {
+  fill: currentColor;
+}
+
+.usage {
+  margin-top: 4px;
+}
+
+.form {
+  min-width: 0;
+  align-self: center;
+  padding: 46px clamp(28px, 4.5vw, 60px);
+  font-size: 14px;
+}
+
+.page .form h2 {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+
+.form p {
+  color: #a7b5cf;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.form label {
+  margin: 22px 0 8px;
+  color: #f5f8ff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form label:not(.daily) {
+  display: block;
+}
+
+.required,
+.form p[role="alert"] {
+  color: #ffa7aa;
+}
+
+.form p[role="alert"] {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.form small {
+  color: #9aa8c2;
+  float: right;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.input {
+  position: relative;
+}
+
+.input svg {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #96a9c5;
+  pointer-events: none;
+}
+
+.input input {
+  width: 100%;
+  height: 50px;
+  background: #090f1d;
+  border: 1px solid #33405a;
+  border-radius: 10px;
+  color: white;
+  padding: 0 12px 0 46px;
+  font-size: 16px;
+}
+
+.input input::placeholder {
+  color: #8392aa;
+  font-size: 14px;
+}
+
+.input input[aria-invalid="true"] {
+  border-color: #ff9a9f;
+}
+
+.page .form :focus-visible,
+.page .extras a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.form label.daily {
+  margin: 22px 0 0;
+  font-weight: 400;
+  color: #dae3f3;
+}
+
+.daily > span {
+  color: inherit;
+}
+
+.form .daily input[aria-invalid="true"] {
+  border-color: #ff9a9f;
+}
+
+.daily input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+@media (forced-colors: none) {
+  .daily input {
+    appearance: none;
+    background: #090f1d;
+    border: 1px solid #62728f;
+    border-radius: 5px;
+  }
+
+  .daily input:checked {
+    border-color: var(--accent);
+    background: var(--accent) center / 14px no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-8' fill='none' stroke='%23091632' stroke-width='2.5'/%3E%3C/svg%3E");
+  }
+}
+
+.form button {
+  margin-top: 28px;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px;
+  background: var(--accent);
+  color: #071632;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  transition: background 150ms;
+}
+
+.form button:hover {
+  background: #c1e3ff;
+}
+
+.form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form button svg {
+  font-size: 19px;
+}
+
+.check {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.extras a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  background: #101725;
+  transition:
+    background 150ms,
+    border-color 150ms;
+}
+
+.extras a:hover {
+  background: #151f32;
+  border-color: #637ea4;
+}
+
+.extras svg {
+  align-self: start;
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.page .extras h2 {
+  font:
+    650 17px/1.3 var(--font-inter),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+  color: white;
+}
+
+.extras p {
+  margin-top: 5px;
+  color: #a7b5cf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.music,
+.camera {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+}
+
+.music {
+  background: #0c3927 url("./music.svg") center / cover;
+}
+
+.camera {
+  background: #143e45 url("./camera.svg") center / cover;
+}
+
+@media (max-width: 790px) {
+  .page {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .content,
+  .header {
+    max-width: 490px;
+  }
+
+  .extras {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .extras a {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .music,
+  .camera {
+    align-self: start;
+    width: 48px;
+    height: 48px;
+  }
+
+  .ticket {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
+
+  .page .header :global(.site-picker-trigger) {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .poster {
+    padding: 24px 20px 0;
+  }
+
+  .poster::after {
+    content: "";
+    display: block;
+    margin-inline: -20px;
+    aspect-ratio: 160 / 90;
+  }
+
+  .page .poster h1 {
+    font-size: clamp(30px, 8.6vw, 42px);
+    margin-bottom: 15px;
+  }
+
+  .poster h1 span {
+    display: inline;
+  }
+
+  .poster p {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .form {
+    padding: 26px 22px;
+  }
+
+  .page .form h2 {
+    font-size: 26px;
+  }
+
+  .form p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .form label,
+  .form label.daily {
+    margin-top: 16px;
+  }
+
+  .form button {
+    margin-top: 20px;
+  }
+}

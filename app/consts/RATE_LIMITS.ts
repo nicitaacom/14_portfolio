@@ -43,6 +43,12 @@ export const PUBLIC_RATE_LIMITS = {
 } as const satisfies Record<string, RateLimitSpec>
 
 export const INTERNAL_RATE_LIMITS = {
+  giveawaySubmit: {
+    windowSec: 600,
+    maxAllowed: 5,
+    mode: "slidingWindow",
+    key: ({ ip }) => `giveaway:submit:${requireIp(ip, "giveawaySubmit")}`,
+  },
   pageRequest: {
     windowSec: 60,
     maxAllowed: 22,

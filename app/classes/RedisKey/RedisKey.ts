@@ -1,4 +1,12 @@
 export class RedisKey {
+  getGiveawayEntriesKey() {
+    return "giveaway:codex:entries"
+  }
+
+  getGiveawayWinnerKey() {
+    return "giveaway:codex:winner"
+  }
+
   getIsGMLiveKey() {
     return "isGMLive"
   }
