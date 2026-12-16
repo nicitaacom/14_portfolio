@@ -7,6 +7,7 @@ import { FaGithub } from "react-icons/fa"
 import { parseGiveawayEntry } from "@/libs/giveaway"
 import { useScopedI18n } from "@/locales/client"
 import { submitGiveawayAction } from "./actions"
+import { GiveawayAds } from "./GiveawayAds"
 import styles from "./Giveaway.module.css"
 
 type Status = "idle" | "pending" | Awaited<ReturnType<typeof submitGiveawayAction>>
@@ -38,12 +39,13 @@ export function GiveawayForm() {
     }
   }
 
-  if (status === "success") {
+  if (typeof status === "object") {
     return (
       <section className={styles.form} role="status">
         <FiCheckCircle className={styles.check} size={42} aria-hidden="true" />
         <h2>{t("success")}</h2>
         <p>{t("successMessage")}</p>
+        {status.transactionId && <GiveawayAds transactionId={status.transactionId} />}
       </section>
     )
   }

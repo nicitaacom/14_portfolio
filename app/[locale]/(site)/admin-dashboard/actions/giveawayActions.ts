@@ -26,7 +26,12 @@ export async function loadGiveawayAction(): Promise<GiveawayResults | null> {
       redis.hgetall<Record<string, Omit<GiveawayEntry, "email">>>(entriesKey),
       redis.get<string>(winnerKey),
     ])
-    const entries = Object.entries(answers ?? {}).map(([email, data]) => ({ email, ...data }))
+    const entries = Object.entries(answers ?? {}).map(([email, { github, daily, submittedAt }]) => ({
+      email,
+      github,
+      daily,
+      submittedAt,
+    }))
     entries.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
     return { entries, winner }
   })

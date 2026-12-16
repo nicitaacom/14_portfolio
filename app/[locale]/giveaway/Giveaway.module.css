@@ -313,6 +313,22 @@
   font-size: 19px;
 }
 
+.measurement {
+  margin-top: 24px;
+  border-top: 1px solid #33405a;
+}
+
+.measurement div {
+  display: flex;
+  gap: 12px;
+}
+
+.measurement button {
+  font-size: 14px;
+  min-height: 42px;
+  margin-top: 12px;
+}
+
 .check {
   color: var(--accent);
   margin-bottom: 20px;

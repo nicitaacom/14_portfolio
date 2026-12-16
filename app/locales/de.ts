@@ -117,6 +117,9 @@ export default {
     p32: "Automatisierungsplattform Nexgem",
   },
   giveaway: {
+    adsPermission: "Darf Google Ads Cookies und Klickdaten nutzen, um diese Teilnahme zu messen? Wir teilen weder deine E-Mail-Adresse noch deinen GitHub-Link.",
+    declineAds: "Ablehnen",
+    allowAds: "Erlauben",
     forEveryone: "Für alle",
     musicTitle: "Meine Musikauswahl",
     musicDescription: "Hier habe ich die besten Songs gesammelt und sortiert, die ich in den letzten 4–5 Jahren entdeckt habe.",

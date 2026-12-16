@@ -24,7 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const seasonalThemesByMonth = Array.from({ length: 12 }, (_, monthIndex) => resolveSeasonalTheme(monthIndex + 1))
-const privatePathSegments = [...JOB_QUESTION_PATHS.map(path => path.slice(1)), "admin-dashboard"]
+// The giveaway loads its own Ads tag only after the visitor opts in.
+const privatePathSegments = [...JOB_QUESTION_PATHS.map(path => path.slice(1)), "admin-dashboard", "giveaway"]
 
 const seasonalThemeInitScript = `
   (() => {
