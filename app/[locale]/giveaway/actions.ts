@@ -2,11 +2,13 @@
 
 import { headers } from "next/headers"
 import { redisKey } from "@/classes/RedisKey/RedisKey"
-import { parseGiveawayEntry } from "@/libs/giveaway"
+import { hasGiveawayEnded, parseGiveawayEntry } from "@/libs/giveaway"
 import { consumeRateLimit, getRequestIp } from "@/libs/rateLimitServer"
 import { redis } from "@/libs/redis"
 
 export async function submitGiveawayAction(input: unknown) {
+  if (hasGiveawayEnded()) return "ended"
+
   const entry = parseGiveawayEntry(input)
   if (typeof entry === "string") return entry
 

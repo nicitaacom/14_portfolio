@@ -1,5 +1,12 @@
 import { validateEmail } from "@/utils/validateEmail"
 
+// Midnight in Berlin at the start of 25 December.
+export const GIVEAWAY_END = Date.parse("2026-12-25T00:00:00+01:00")
+
+export function hasGiveawayEnded(now = Date.now()) {
+  return now >= GIVEAWAY_END
+}
+
 export type GiveawayEntry = {
   email: string
   github: string | null

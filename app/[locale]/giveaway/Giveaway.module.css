@@ -300,12 +300,16 @@
   transition: background 150ms;
 }
 
-.form button:hover {
+.form button:enabled:hover {
   background: #c1e3ff;
 }
 
 .form button:disabled {
   opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form[aria-busy="true"] button:disabled {
   cursor: wait;
 }
 

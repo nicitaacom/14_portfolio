@@ -140,6 +140,7 @@ export default {
     dailyRequired: "Confirm that you’ll use Codex every day to enter.",
     submit: "Enter giveaway",
     submitting: "Submitting…",
+    ended: "Giveaway ended",
     success: "You’re in!",
     successMessage: "If you win, look out for the subscription in your inbox.",
     invalidEmail: "Enter a valid email address.",

@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { FiArrowRight, FiCheckCircle, FiMail } from "react-icons/fi"
 import { FaGithub } from "react-icons/fa"
 
-import { parseGiveawayEntry } from "@/libs/giveaway"
+import { GIVEAWAY_END, hasGiveawayEnded, parseGiveawayEntry } from "@/libs/giveaway"
 import { useScopedI18n } from "@/locales/client"
 import { submitGiveawayAction } from "./actions"
 import { GiveawayAds } from "./GiveawayAds"
@@ -14,38 +14,68 @@ type Status = "idle" | "pending" | Awaited<ReturnType<typeof submitGiveawayActio
 
 export function GiveawayForm() {
   const t = useScopedI18n("giveaway")
-  const [status, setStatus] = useState<Status>("idle")
+  const [submission, setSubmission] = useState<Status>("idle")
+  // Keep the form disabled until the browser has checked the deadline.
+  const [deadlinePassed, setDeadlinePassed] = useState<boolean | null>(null)
+  const status = deadlinePassed ? "ended" : submission
   const pending = status === "pending"
+  const ended = status === "ended"
+  const disabled = pending || ended || deadlinePassed === null
+
+  useEffect(() => {
+    if (ended) return
+
+    let timer: number
+    function checkDeadline() {
+      window.clearTimeout(timer)
+      const now = Date.now()
+      const expired = hasGiveawayEnded(now)
+      setDeadlinePassed(expired)
+      if (!expired) timer = window.setTimeout(checkDeadline, Math.min(GIVEAWAY_END - now, 2_147_483_647))
+    }
+
+    checkDeadline()
+    document.addEventListener("visibilitychange", checkDeadline)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener("visibilitychange", checkDeadline)
+    }
+  }, [ended])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending) return
+    if (disabled) return
+    if (hasGiveawayEnded()) {
+      setDeadlinePassed(true)
+      return
+    }
+
     const form = event.currentTarget
     const data = new FormData(form)
     const input = { email: data.get("email"), github: data.get("github"), daily: data.has("daily") }
     const result = parseGiveawayEntry(input)
     if (typeof result === "string") {
-      setStatus(result)
+      setSubmission(result)
       const field = { invalidEmail: "#email", invalidGithub: "#github", dailyRequired: "#daily" }[result]
       form.querySelector<HTMLInputElement>(field)?.focus()
       return
     }
 
-    setStatus("pending")
+    setSubmission("pending")
     try {
-      setStatus(await submitGiveawayAction(input))
+      setSubmission(await submitGiveawayAction(input))
     } catch {
-      setStatus("failed")
+      setSubmission("failed")
     }
   }
 
-  if (typeof status === "object") {
+  if (typeof submission === "object") {
     return (
       <section className={styles.form} role="status">
         <FiCheckCircle className={styles.check} size={42} aria-hidden="true" />
         <h2>{t("success")}</h2>
         <p>{t("successMessage")}</p>
-        {status.transactionId && <GiveawayAds transactionId={status.transactionId} />}
+        {submission.transactionId && <GiveawayAds transactionId={submission.transactionId} />}
       </section>
     )
   }
@@ -57,7 +87,7 @@ export function GiveawayForm() {
       noValidate
       onSubmit={submit}
       onInput={() => {
-        if (!pending) setStatus("idle")
+        if (!disabled) setSubmission("idle")
       }}
       aria-busy={pending}>
       <h2>{t("entry")}</h2>
@@ -77,7 +107,7 @@ export function GiveawayForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          disabled={pending}
+          disabled={disabled}
           aria-invalid={status === "invalidEmail"}
           aria-describedby={status === "invalidEmail" ? "email-error" : undefined}
         />
@@ -101,7 +131,7 @@ export function GiveawayForm() {
           spellCheck={false}
           placeholder={t("githubPlaceholder")}
           maxLength={512}
-          disabled={pending}
+          disabled={disabled}
           aria-invalid={status === "invalidGithub"}
           aria-describedby={status === "invalidGithub" ? "github-error" : undefined}
         />
@@ -117,7 +147,7 @@ export function GiveawayForm() {
           type="checkbox"
           name="daily"
           required
-          disabled={pending}
+          disabled={disabled}
           aria-invalid={status === "dailyRequired"}
           aria-describedby={status === "dailyRequired" ? "daily-error" : undefined}
         />
@@ -133,9 +163,9 @@ export function GiveawayForm() {
           {t("dailyRequired")}
         </p>
       )}
-      <button type="submit" disabled={pending}>
-        {t(pending ? "submitting" : "submit")}
-        <FiArrowRight aria-hidden="true" />
+      <button type="submit" disabled={disabled} aria-live="polite">
+        {t(ended ? "ended" : pending ? "submitting" : "submit")}
+        {!ended && <FiArrowRight aria-hidden="true" />}
       </button>
       {status === "rateLimited" && <p role="alert">{t("rateLimited")}</p>}
       {status === "failed" && <p role="alert">{t("failed")}</p>}

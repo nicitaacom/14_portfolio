@@ -140,6 +140,7 @@ export default {
     dailyRequired: "Aby wziąć udział, potwierdź, że będziesz codziennie korzystać z Codex.",
     submit: "Weź udział w konkursie",
     submitting: "Wysyłanie…",
+    ended: "Konkurs zakończony",
     success: "Zgłoszenie przyjęte!",
     successMessage: "Jeśli wygrasz, otrzymasz subskrypcję e-mailem.",
     invalidEmail: "Podaj poprawny adres e-mail.",

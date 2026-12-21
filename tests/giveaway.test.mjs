@@ -1,8 +1,15 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { parseGiveawayEntry } from "../app/libs/giveaway.ts"
+import { hasGiveawayEnded, parseGiveawayEntry } from "../app/libs/giveaway.ts"
 import { validateEmail } from "../app/utils/validateEmail.ts"
+
+test("entries close at the start of 25 December 2026 in Berlin, regardless of visitor time zone", () => {
+  const midnight = Date.parse("2026-12-24T23:00:00Z")
+  assert.equal(hasGiveawayEnded(midnight - 1), false)
+  assert.equal(hasGiveawayEnded(midnight), true)
+  assert.equal(hasGiveawayEnded(midnight + 1), true)
+})
 
 test("email validation handles the 254-character boundary and rejects malformed addresses", () => {
   assert.equal(validateEmail("dev.name+tag_1@my-domain.example"), true)
