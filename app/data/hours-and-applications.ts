@@ -17,6 +17,11 @@ export const hours = {
 }
 
 export const applications = {
+  "12.2026": {
+    amount_applies: 9917, // Amount applies: 1863
+    interviews: 32, // 
+    job_offers: 0,
+  },
   "11.2026": {
     amount_applies: 9917, // Amount applies: 1863
     interviews: 32, // 
