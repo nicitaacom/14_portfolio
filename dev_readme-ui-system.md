@@ -115,6 +115,23 @@ If a theme needs a positioned box — for a `::after` ornament, or to anchor an 
 The substring form is deliberate: it also catches responsive variants such as `laptop:sticky`, which a bare
 `:not(.sticky)` would miss. The same caution applies to `display`, `overflow` and `z-index`.
 
+### Every `<select>` gets `themed-select`
+
+Without it the open list is the browser's own: a blue highlight and a white border on every theme. The class is in
+`app/styles/theme-core.css`. It keeps the native keyboard, the disabled options and the form checks.
+
+A page with its own palette sets these next to its other colours, e.g. `.3d-dot` in `admin-dashboard.css`:
+
+```
+  --select-list      the open list          default: --steel-deep
+  --select-border    list + row border      default: --brass / 0.4
+  --select-hover     the row under the mouse or the keyboard   default: --steel
+  --select-chosen    the chosen row         default: --cta / 0.15
+  --select-dot       the dot on that row    default: --cta
+```
+
+A browser without `appearance: base-select` (Firefox) keeps its own list.
+
 ### Measuring contrast on a theme
 
 Eyeballing a gradient does not work, and neither does computing a ratio from the token values: a wash of layered
