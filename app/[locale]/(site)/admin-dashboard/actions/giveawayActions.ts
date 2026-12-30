@@ -1,24 +1,13 @@
 "use server"
 
 import { redisKey } from "@/classes/RedisKey/RedisKey"
-import { AdminAnalyticsAccessError, withAdminAnalyticsAccess } from "@/libs/adminAnalyticsAccess"
+import { asAdmin } from "@/libs/asAdmin"
 import type { GiveawayEntry, GiveawayResults } from "@/libs/giveaway"
 import { redis } from "@/libs/redis"
-import supabaseServer from "@/libs/supabaseServer"
 import { validateEmail } from "@/utils/validateEmail"
 
 const entriesKey = redisKey.getGiveawayEntriesKey()
 const winnerKey = redisKey.getGiveawayWinnerKey()
-
-async function asAdmin<T>(operation: () => Promise<T>) {
-  const client = await supabaseServer()
-  try {
-    return await withAdminAnalyticsAccess(() => client.auth.getUser(), process.env.ADMIN_USER_ID_ARR, operation)
-  } catch (error) {
-    if (error instanceof AdminAnalyticsAccessError) return null
-    throw error
-  }
-}
 
 export async function loadGiveawayAction(): Promise<GiveawayResults | null> {
   return asAdmin(async () => {
