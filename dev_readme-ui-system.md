@@ -132,6 +132,19 @@ A page with its own palette sets these next to its other colours, e.g. `.3d-dot`
 
 A browser without `appearance: base-select` (Firefox) keeps its own list.
 
+### The admin dashboard on a phone
+
+- **Menu:** below `tablet` the tabs are 1 `themed-select` list in `AdminDashboardClient.tsx`, from `tablet` up they are
+  a row that wraps, from `laptop` up a column on the left.
+- **Table:** `.historyTable` in `StatsDashboard.module.css` shows each row as a card when it has less than 56rem of
+  space. The column's name comes from `data-label`, so every `<td>` gets one:
+  `<td data-label={t("codingHours")}>`. The cards of a number table scroll inside of 300px.
+- **Touch size:** a button is `min-h-[40px]`, with `laptop:min-h-0` when the laptop size is smaller.
+- **Text in a field:** 16px on a phone (`adminUi.input`), an iPhone zooms in on smaller text.
+
+`min-h-10`, `h-6` or `w-4` make no style here: `spacing` in `tailwind.config.ts` replaces Tailwind's numbers with
+`0, xs, sm, md, lg, xl`. A size in px is `min-h-[40px]`.
+
 ### Measuring contrast on a theme
 
 Eyeballing a gradient does not work, and neither does computing a ratio from the token values: a wash of layered
