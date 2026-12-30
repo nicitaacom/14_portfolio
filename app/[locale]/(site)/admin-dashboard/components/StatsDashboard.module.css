@@ -236,6 +236,26 @@
 .historyTable small { color: var(--stats-muted); }
 .historyTable [data-positive="true"] { color: var(--metric-accent, var(--stats-lime)); }
 
+/* "Plan vs reality": bigger text than a number table, he records this tab on video */
+.planTable { margin-top: 0.5rem; }
+.planTable tbody td {
+  width: 25%;
+  min-width: 11rem;
+  font-size: 1.0625rem;
+  vertical-align: top;
+}
+
+.planField {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.planNotes {
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  white-space: pre-wrap;
+}
+
 @container stats-dashboard (min-width: 41rem) {
   .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charts > :nth-child(3) { grid-column: 1 / -1; }
