@@ -70,12 +70,12 @@ export function CodingHoursSection({ months }: { months: TCodingHoursMonth[] }) 
                     {formatMonth(month)}
                     {codingHours === null && <small> · {t("baseline")}</small>}
                   </th>
-                  <td className={styles.historyValue} data-tone="lime">
+                  <td className={styles.historyValue} data-label={t("codingHours")} data-tone="lime">
                     {codingHours === null ? "—" : formatHours(codingHours)}
                     <StatChange value={codingHoursChange} format={formatChange} label={previousMonth} />
                   </td>
-                  {skills.map(({ key }) => (
-                    <td className={styles.historyValue} key={key}>
+                  {skills.map(({ key, label }) => (
+                    <td className={styles.historyValue} key={key} data-label={label}>
                       {formatNumber(totals[key] ?? null)}
                       <StatChange value={added?.[key] ?? null} format={formatChange} label={t("monthlyChange")} />
                     </td>

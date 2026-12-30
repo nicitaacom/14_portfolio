@@ -119,7 +119,9 @@ export function MonthlyPlanSection({ hoursMonths }: { hoursMonths: TCodingHoursM
                   {rows.map((row, index) => (
                     <tr key={index}>
                       {row.map((item, column) => (
-                        <td key={PLAN_LABELS[column]}>{item ?? "—"}</td>
+                        <td key={PLAN_LABELS[column]} data-label={PLAN_LABELS[column]}>
+                          {item ?? "—"}
+                        </td>
                       ))}
                     </tr>
                   ))}

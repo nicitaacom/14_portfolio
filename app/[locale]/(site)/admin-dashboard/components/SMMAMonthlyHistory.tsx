@@ -49,28 +49,28 @@ export function SMMAMonthlyHistory({ report, months }: { report: SMMAMonthlyRepo
             {[...months].reverse().map(({ month, isInProgress, metrics, changes, averageCalls, averageCallsChange }) => (
               <tr key={month}>
                 <th scope="row">{formatMonth(month)}{isInProgress && <small> · {t("smmaReport.monthInProgress")}</small>}</th>
-                <td className={styles.historyValue}>
+                <td className={styles.historyValue} data-label={t("smmaReport.calls")}>
                   {formatNumber(metrics.calls)}
                   <StatChange value={changes.calls} format={formatChange} label={previousMonth} />
                 </td>
-                <td className={styles.historyValue}>
+                <td className={styles.historyValue} data-label={t("smmaReport.runningAverage")}>
                   {formatNumber(averageCalls)}
                   <StatChange value={averageCallsChange} format={formatChange} label={previousMonth} />
                 </td>
-                <td className={styles.historyValue}>
+                <td className={styles.historyValue} data-label={t("smmaReport.callsPerDay")}>
                   {formatNumber(metrics.callsPerDay)}
                   <StatChange value={changes.callsPerDay} format={formatChange} label={previousMonth} />
                 </td>
-                <td className={styles.historyValue}>
+                <td className={styles.historyValue} data-label={t("smmaReport.pickupRate")}>
                   {formatPercent(metrics.pickupRate)}
                   <StatChange value={changes.pickupRate} format={formatPercentChange} label={previousMonth} />
                 </td>
-                <td className={styles.historyValue}>
+                <td className={styles.historyValue} data-label={t("smmaReport.appointments")}>
                   {formatNumber(metrics.appointments)}
                   <StatChange value={changes.appointments} format={formatChange} label={previousMonth} />
                 </td>
-                <td>{formatPercent(metrics.bookingRatePerCall)}</td>
-                <td>{formatPercent(metrics.bookingRate)}</td>
+                <td data-label={t("smmaReport.bookingRatePerCall")}>{formatPercent(metrics.bookingRatePerCall)}</td>
+                <td data-label={t("smmaReport.bookingRate")}>{formatPercent(metrics.bookingRate)}</td>
               </tr>
             ))}
           </tbody>
@@ -78,13 +78,13 @@ export function SMMAMonthlyHistory({ report, months }: { report: SMMAMonthlyRepo
             <tfoot>
               <tr>
                 <th scope="row">{t("smmaReport.average")}</th>
-                <td>{formatNumber(report.average.calls)}</td>
+                <td data-label={t("smmaReport.calls")}>{formatNumber(report.average.calls)}</td>
                 <td />
-                <td>{formatNumber(report.average.callsPerDay)}</td>
-                <td>{formatPercent(report.average.pickupRate)}</td>
-                <td>{formatNumber(report.average.appointments)}</td>
-                <td>{formatPercent(report.average.bookingRatePerCall)}</td>
-                <td>{formatPercent(report.average.bookingRate)}</td>
+                <td data-label={t("smmaReport.callsPerDay")}>{formatNumber(report.average.callsPerDay)}</td>
+                <td data-label={t("smmaReport.pickupRate")}>{formatPercent(report.average.pickupRate)}</td>
+                <td data-label={t("smmaReport.appointments")}>{formatNumber(report.average.appointments)}</td>
+                <td data-label={t("smmaReport.bookingRatePerCall")}>{formatPercent(report.average.bookingRatePerCall)}</td>
+                <td data-label={t("smmaReport.bookingRate")}>{formatPercent(report.average.bookingRate)}</td>
               </tr>
             </tfoot>
           )}

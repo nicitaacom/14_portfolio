@@ -23,7 +23,7 @@ export function SMMAYearlyTable({ annual, totals }: Pick<SMMAWorkbookReport, "an
     const warning = key === "conversations" ? getConversationsWarning(counts) : undefined
 
     return (
-      <td key={key} className={`${styles.historyValue} ${warning ? styles.invalidValue : ""}`} title={warning}>
+      <td key={key} className={`${styles.historyValue} ${warning ? styles.invalidValue : ""}`} data-label={t(`smmaReport.${key}`)} title={warning}>
         {formatNumber(value)}
         <StatChange value={change} format={formatChange} label={t("smmaReport.previousYearChange")} />
         {warning && <span className="sr-only"> {warning}</span>}

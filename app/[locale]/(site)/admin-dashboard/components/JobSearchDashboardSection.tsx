@@ -104,21 +104,23 @@ export const JobSearchDashboardSection = memo(function JobSearchDashboardSection
                     return (
                       <tr key={month.month}>
                         <th scope="row">{monthLabel(month.month)}{month.applicationsAdded === null && <small> · {t("baseline")}</small>}</th>
-                        <td className={styles.historyValue} data-tone="lime">
+                        <td className={styles.historyValue} data-label={t("cumulativeApplications")} data-tone="lime">
                           {formatCount(month.totalApplications)}
                           <StatChange value={month.applicationsAdded} format={signed.format} label={t("monthlyApplications")} />
                         </td>
-                        <td className={styles.historyValue} data-tone="lime">
+                        <td className={styles.historyValue} data-label={t("runningApplicationsAverage")} data-tone="lime">
                           {formatCount(average === null ? null : Math.trunc(average))}
                           <StatChange value={change} format={signed.format} />
                         </td>
-                        <td data-tone="cyan" data-positive={(month.interviewsAdded ?? 0) > 0}>
+                        <td data-label={t("monthlyInterviews")} data-tone="cyan" data-positive={(month.interviewsAdded ?? 0) > 0}>
                           {formatDelta(month.interviewsAdded)}
                         </td>
-                        <td>{month.conversionRate === null ? "—" : percentage.format(month.conversionRate / 100)}</td>
-                        <td>{formatCount(month.totalInterviews)}</td>
+                        <td data-label={t("conversionRate")}>
+                          {month.conversionRate === null ? "—" : percentage.format(month.conversionRate / 100)}
+                        </td>
+                        <td data-label={t("cumulativeInterviews")}>{formatCount(month.totalInterviews)}</td>
                         {hasJobOffers && (
-                          <td className={styles.historyValue} data-tone="purple">
+                          <td className={styles.historyValue} data-label={t("cumulativeJobOffers")} data-tone="purple">
                             {formatCount(month.totalJobOffers)}
                             <StatChange value={month.jobOffersAdded} format={signed.format} label={t("monthlyJobOffers")} />
                           </td>
