@@ -194,6 +194,13 @@
 .\33 d-dot {
   background-color: var(--3d-dot-c-111315);
   color: var(--3d-dot-c-eef0f2);
+
+  /* .themed-select in theme-core.css, the same colours as ProjectsDropdown */
+  --select-list: var(--3d-dot-c-25292d);
+  --select-border: var(--3d-dot-c-515a63);
+  --select-hover: var(--3d-dot-c-2a3136);
+  --select-chosen: var(--3d-dot-c-171c20);
+  --select-dot: var(--3d-dot-c-f3f5f6);
 }
 
 /* Bound scrolling paints to the panel instead of the viewport's decorative layers. */

@@ -47,7 +47,7 @@ export function MonthlyPlanSection({ hoursMonths }: { hoursMonths: TCodingHoursM
         <div className={styles.historyTitle}>
           <h2>{t("planVsReality")}</h2>
           <select
-            className={`${adminUi.input} !w-auto`}
+            className={`${adminUi.input} themed-select !w-[150px]`}
             aria-label={t("month")}
             value={month}
             disabled={draft !== null}

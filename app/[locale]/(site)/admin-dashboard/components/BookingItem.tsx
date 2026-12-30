@@ -124,7 +124,7 @@ export const BookingItem = memo(function BookingItem({ booking }: { booking: TBo
               onChange={event => { setDraftBookingDate(event.target.value); setDraftStartsAt("") }} />
           </label>
           <label className={adminUi.field}><span>{t("bookingTimeMSK")}</span>
-            <select className={adminUi.input} value={draftStartsAt} required disabled={isLoading || availabilityLoading} onChange={event => setDraftStartsAt(event.target.value)}>
+            <select className={`${adminUi.input} themed-select`} value={draftStartsAt} required disabled={isLoading || availabilityLoading} onChange={event => setDraftStartsAt(event.target.value)}>
               <option value="">{availabilityLoading ? t("refreshing") : "—"}</option>
               {draftSlots.map(slot => {
                 const eligible = slot.occupancy === "free" && slot.eligibility === "eligible"

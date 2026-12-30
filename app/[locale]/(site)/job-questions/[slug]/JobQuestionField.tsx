@@ -248,7 +248,10 @@ export function JobQuestionField({
             onChange={event => onChange(event.target.value)}
           />
         ) : type === "select" ? (
-          <select {...common} onChange={event => onChange(event.target.value)}>
+          <select
+            {...common}
+            className={`${common.className} themed-select`}
+            onChange={event => onChange(event.target.value)}>
             <option value="">{selectPlaceholder}</option>
             {question.choices.map(choice => (
               <option key={choice} value={choice}>

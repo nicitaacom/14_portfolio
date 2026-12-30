@@ -65,6 +65,9 @@
   --cta-text: var(--cta);
   --theme-trim: #33475b;
   --theme-inset-background: #0c1520;
+  --select-list: #0c1520;
+  --select-border: #33475b;
+  --select-hover: #162837;
   color: hsl(var(--secondary));
   color-scheme: dark;
 }

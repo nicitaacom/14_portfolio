@@ -83,7 +83,7 @@ const BookingAppointmentRow = memo(function BookingAppointmentRow({
           <input className="mt-xs h-10 w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" type="date" value={draftBookingDate} disabled={isLoading} onChange={handleDateChange} />
         </label>
         <label className="text-xs text-secondary-foreground">{t("availableTimes")}
-          <select className="mt-xs h-10 w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" value={draftStartsAt} disabled={isLoading || availabilityLoading || availabilityError} onChange={handleStartsAtChange}>
+          <select className="themed-select mt-xs h-10 w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" value={draftStartsAt} disabled={isLoading || availabilityLoading || availabilityError} onChange={handleStartsAtChange}>
             <option value="">{availabilityLoading ? t("loadingAvailability") : availabilityError ? t("availabilityFailed") : t("selectTime")}</option>
             {editSlots.map(slot => {
               const slotDisplay = formatInstantInZone(slot.startsAt, timezone)
