@@ -21,6 +21,27 @@ The tab shares its look with **Job search** (`components/StatsUI.tsx`, `componen
 
 With Google OAuth in **Testing**, reconnect through SMMA when the Drive grant expires after seven days. The account stays on the test-user list until it is removed. [Google refresh-token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
+## Plan vs reality
+
+The **Plan vs reality** tab shows 2 things per month: his own text about it, and the hours he coded.
+
+```
+open the tab -> useCodingHours -> getCodingHoursAction (admin only)
+  getHoursFileCommits -> GitHub API: every commit of app/data/hours-and-applications.ts on production
+                      -> raw.githubusercontent.com/<sha>: the file at that commit
+  buildCodingHours    -> 1 record per month: hours of the month + difference with the month before
+
+choose a month -> Edit -> type or paste -> Save changes
+  setPlan -> localStorage.setItem("admin-dashboard-monthly-plans", JSON.stringify({ "2026-11": "Ожидание: ..." }))
+  parseMonthlyPlan -> table: 1 goal per row, columns Ожидание | Реальность | Reverse engineer | Reverse engineer real
+```
+
+- The month of a commit is the 1st line of the file (`// 2026-11-01 until 2026-11-30`), never the commit date. A month with more commits counts once, with its newest commit.
+- Hours of a month = the skill with the most added hours, not the sum: 1 hour of a Next.js project counts for HTML & CSS, Next.js and TypeScript at once.
+- The 1st month, and a month after a gap, have no hours: there is no month right before them to compare with.
+- GitHub allows 60 requests an hour without a token. The list of commits is requested once in 10 minutes, the file of a commit only once.
+- The text is in localStorage of 1 browser. This repo is public, so his numbers never go into a code file.
+
 ## Sent emails from outreach-tool
 
 The **SMMA** tab shows "Sent this month" (`month_sent`) and "Sent in total" (`sent`) from outreach-tool's `statsJSON` (user redis) above the calls report.
