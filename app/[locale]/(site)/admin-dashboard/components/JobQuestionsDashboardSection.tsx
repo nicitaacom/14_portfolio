@@ -106,7 +106,7 @@ function Prompt({ title, text }: { title: string; text: string }) {
       <div className="flex flex-wrap items-center gap-xs">
         <button
           type="button"
-          className="group inline-flex min-h-10 items-center gap-xs rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--3d-dot-c-e8edf1)]"
+          className="group inline-flex min-h-[40px] laptop:min-h-0 items-center gap-xs rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--3d-dot-c-e8edf1)]"
           aria-controls={previewId}
           aria-expanded={expanded}
           onClick={() => setExpanded(open => !open)}>

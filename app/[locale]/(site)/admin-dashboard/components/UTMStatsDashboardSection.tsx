@@ -60,7 +60,7 @@ export const UTMStatsDashboardSection = memo(function UTMStatsDashboardSection()
         <ActivityChart data={chartData} unit={t("recordedVisits")} monthly={timeRange === "1y"} />
         <p className="mt-xs flex items-center gap-xs font-typewriter text-[10px] text-[var(--3d-dot-c-a0abb4)]"><i className="h-1 w-1 rounded-full bg-[var(--3d-dot-c-e1e7eb)]" aria-hidden="true" />{t("recordedVisits")} · {t("utc")}</p>
       </section>
-      <div className="grid gap-sm laptop:grid-cols-3 laptop:gap-md">
+      <div className="grid grid-cols-1 gap-sm laptop:grid-cols-3 laptop:gap-md">
         <Breakdown title={t("sources")} items={utmStats.sourceStats} total={utmStats.totalVisits} />
         <Breakdown title={t("mediums")} items={utmStats.mediumStats} total={utmStats.totalVisits} />
         <Breakdown title={t("campaigns")} items={utmStats.campaignStats} total={utmStats.totalVisits} />

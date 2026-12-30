@@ -103,7 +103,7 @@ export const ProjectClicksDashboardSection = memo(function ProjectClicksDashboar
         <Metric label={t("topProject")} value={<span className="block text-[16px] leading-6 tracking-[-.25px]">{leaders[0]?.name ?? "—"}</span>} detail={leaders.length > 1 ? t("tiedLeaders", { count: leaders.length }) : leaders.length ? `${number.format(leaders[0].total)} ${t("clicks")}` : t("noClicks")} />
         <Metric label={t("topDestination")} value={<span className="block text-[16px] leading-6 tracking-[-.25px]">{destinationLeaders[0]?.name ?? "—"}</span>} detail={destinationLeaders.length > 1 ? t("tiedLeaders", { count: leaders.length }) : destinationLeaders.length ? `${number.format(destinationLeaders[0].total)} ${t("clicks")}` : t("noClicks")} />
       </dl>
-      <div className="grid min-h-0 flex-1 items-start gap-sm laptop:grid-cols-[minmax(0,1.65fr)_minmax(280px,1fr)] laptop:items-stretch">
+      <div className="grid min-h-0 flex-1 grid-cols-1 items-start gap-sm laptop:grid-cols-[minmax(0,1.65fr)_minmax(280px,1fr)] laptop:items-stretch">
         <section className={`${adminUi.panel} admin-dashboard-scroller laptop:h-full laptop:!overflow-y-auto`} aria-busy={isOverviewSkeleton}>
           <div className={adminUi.panelHeader}><h2 className={adminUi.heading}>{t("projectActivity")}</h2><span className={adminUi.badge}>{timelineMode === "monthly" ? t("last30Days") : t("last12Months")}</span></div>
           <div className="flex items-start justify-between gap-md">

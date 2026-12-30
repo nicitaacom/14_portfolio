@@ -20,7 +20,7 @@ export function ProjectClicksSummaryStat({ caption, label, tone = "neutral", val
   return (
     <div className="rounded-[2px] border border-brass/40 bg-steel px-xs py-xs shadow-[0_16px_44px_rgba(0,0,0,0.22)]">
       <div className="flex items-center gap-xs">
-        <span className={`h-[8px] w-[8px] rounded-full ${toneStyles[tone]}`} />
+        <span className={`h-[8px] w-[8px] shrink-0 rounded-full ${toneStyles[tone]}`} />
         <p className="text-xs uppercase tracking-[0.18em] text-secondary-foreground">{label}</p>
       </div>
       <p className="mt-xs truncate text-lg leading-tight text-secondary">{formattedValue}</p>

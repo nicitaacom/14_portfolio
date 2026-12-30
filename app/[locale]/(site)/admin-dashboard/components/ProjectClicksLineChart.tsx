@@ -118,7 +118,7 @@ export function ProjectClicksLineChart({ projectName, timeline, timelineMode }: 
   return (
     <div className="flex min-w-0 flex-col gap-xs">
       {/* Header stats */}
-      <div className="grid gap-xs rounded-[2px] border border-brass/40 bg-steel-deep p-xs tablet:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid grid-cols-1 gap-xs rounded-[2px] border border-brass/40 bg-steel-deep p-xs tablet:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-[0.18em] text-secondary-foreground/70">
             {timelineMode === "monthly" ? t("last30Days") : t("last12Months")}

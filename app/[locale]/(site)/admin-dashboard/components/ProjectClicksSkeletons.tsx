@@ -18,7 +18,7 @@ export function ProjectClicksSummarySkeletonRow() {
 export function ProjectClicksLineChartSkeleton() {
   return (
     <div className="flex min-w-0 flex-col gap-xs">
-      <div className="grid gap-xs rounded-[2px] border border-brass/40 bg-steel p-xs tablet:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid grid-cols-1 gap-xs rounded-[2px] border border-brass/40 bg-steel p-xs tablet:grid-cols-[minmax(0,1fr)_auto]">
         <div className="flex flex-col gap-xs">
           <div className="h-[10px] w-[112px] animate-pulse rounded bg-steel" />
           <div className="flex items-end gap-xs">
@@ -70,7 +70,7 @@ export function ProjectClicksLineChartSkeleton() {
 export function AllProjectsClicksBarChartSkeleton() {
   return (
     <div className="flex min-w-0 flex-col gap-xs">
-      <div className="grid gap-xs tablet:grid-cols-3">
+      <div className="grid grid-cols-1 gap-xs tablet:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <div className="rounded-[2px] border border-brass/40 bg-steel px-xs py-xs" key={index}>
             <div className="h-[10px] w-[78px] animate-pulse rounded bg-steel" />

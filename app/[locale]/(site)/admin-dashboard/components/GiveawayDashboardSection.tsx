@@ -28,7 +28,7 @@ const EntryRow = memo(function EntryRow({
   const locale = useCurrentLocale()
 
   return (
-    <li className="grid items-center gap-sm border-t border-[var(--3d-dot-c-383e43)] py-sm text-[12px] laptop:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(160px,auto)]">
+    <li className="grid grid-cols-1 items-center gap-sm border-t border-[var(--3d-dot-c-383e43)] py-sm text-[12px] laptop:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(160px,auto)]">
       <div className="min-w-0 [overflow-wrap:anywhere]">
         <strong className="font-medium">{entry.email}</strong>
         <time className={`block text-[11px] ${adminUi.muted}`} dateTime={entry.submittedAt}>

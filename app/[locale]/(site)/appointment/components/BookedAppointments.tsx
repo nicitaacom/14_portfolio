@@ -80,10 +80,10 @@ const BookingAppointmentRow = memo(function BookingAppointmentRow({
     <div className="flex flex-col gap-xs">
       {isEditing ? <div className="flex flex-col gap-xs">
         <label className="text-xs text-secondary-foreground">{t("appointmentDate")}
-          <input className="mt-xs h-10 w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" type="date" value={draftBookingDate} disabled={isLoading} onChange={handleDateChange} />
+          <input className="mt-xs h-[40px] w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" type="date" value={draftBookingDate} disabled={isLoading} onChange={handleDateChange} />
         </label>
         <label className="text-xs text-secondary-foreground">{t("availableTimes")}
-          <select className="themed-select mt-xs h-10 w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" value={draftStartsAt} disabled={isLoading || availabilityLoading || availabilityError} onChange={handleStartsAtChange}>
+          <select className="themed-select mt-xs h-[40px] w-full rounded-md border border-brass/40 bg-steel px-sm text-secondary" value={draftStartsAt} disabled={isLoading || availabilityLoading || availabilityError} onChange={handleStartsAtChange}>
             <option value="">{availabilityLoading ? t("loadingAvailability") : availabilityError ? t("availabilityFailed") : t("selectTime")}</option>
             {editSlots.map(slot => {
               const slotDisplay = formatInstantInZone(slot.startsAt, timezone)
@@ -91,7 +91,7 @@ const BookingAppointmentRow = memo(function BookingAppointmentRow({
             })}
           </select>
         </label>
-        {availabilityError && <button type="button" className="min-h-10 self-start text-sm underline" onClick={handleRetry}>{t("retryAvailability")}</button>}
+        {availabilityError && <button type="button" className="min-h-[40px] self-start text-sm underline" onClick={handleRetry}>{t("retryAvailability")}</button>}
         <p className="text-xs text-secondary-foreground">{t("timeEditedIn", { timezone })}</p>
       </div> : <p className="text-sm leading-relaxed text-secondary">{bookingTimeLabel}</p>}
       <p className="flex flex-row items-center gap-sm text-sm leading-relaxed text-secondary-foreground">
